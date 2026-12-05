@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Black Cat, a Tamagotchi for two · Giancarlo De Matteis</title>
+<meta name="description" content="A pixel-art Tamagotchi for two on twin ESP32 devices: design principles, key decisions and what I measured.">
+<link rel="preload" href="/fonts/clash-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="/assets/chars/noah.png">
+<link rel="canonical" href="https://giancarlodematteis.com/the-black-cat/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://giancarlodematteis.com/the-black-cat/">
+<meta property="og:title" content="The Black Cat, a Tamagotchi for two · Giancarlo De Matteis">
+<meta property="og:description" content="A pixel-art Tamagotchi for two on twin ESP32 devices: design principles, key decisions and what I measured.">
+<meta property="og:image" content="https://giancarlodematteis.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0D12">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+@font-face{font-family:'Clash Display';src:url(/fonts/clash-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Clash Display';src:url(/fonts/clash-600.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{
+  --bg:#EDEFF3; --panel:#FFFFFF; --panel2:#F3F4F7; --ink:#10131A; --muted:#525A6A; --line:#D8DBE3;
+  --accent:#F2C14E; --accent-text:#8A5A00; --on-accent:#1A1406; --mat:#E4E7EE;
+  --sans:"Geist", system-ui, sans-serif; --mono:"Geist Mono", ui-monospace, monospace; --display:"Clash Display", var(--sans);
+  --r:16px; --r-in:10px; --max:1360px; --gutter:clamp(12px,3vw,32px); --gap:14px;
+}
+[data-theme="dark"]{
+  --bg:#0B0D12; --panel:#131720; --panel2:#1A1F2B; --ink:#E7E9EF; --muted:#8E95A7; --line:#242A38;
+  --accent-text:#F2C14E; --mat:#3A4254;
+}
+/* Shape rule: panels 16px, everything inside a panel (media, buttons, rows) 10px. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:var(--r-in);z-index:30}
+.skip:focus{left:8px}
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+.desk{max-width:var(--max);margin-inline:auto;padding:var(--gutter);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+main{display:contents}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.4vw,28px);min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.ph h2{font:500 13px/1 var(--mono);color:var(--accent-text);letter-spacing:.08em;text-transform:uppercase}
+.ph .aside{font:400 13px/1.2 var(--mono);color:var(--muted)}
+.col{display:grid;gap:var(--gap);align-content:start;min-width:0}
+.col > .panel{grid-column:auto}
+.span-12{grid-column:span 12}.span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-3{grid-column:span 3}
+@media (max-width:980px){.span-7,.span-5,.span-8,.span-4,.span-6{grid-column:span 12}.span-3{grid-column:span 6}}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px 12px 20px}
+.brand{font:600 16px/1 var(--sans);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.bar nav ul{display:flex;gap:4px;list-style:none}
+.bar nav a{display:flex;align-items:center;min-height:44px;font:400 14px/1 var(--mono);text-decoration:none;color:var(--muted);padding:0 12px;border-radius:var(--r-in)}
+.bar nav a:hover{background:var(--panel2);color:var(--ink)}
+.toggle{display:inline-flex;align-items:center;min-height:44px;font:400 13px/1 var(--mono);background:var(--panel2);color:var(--ink);border:1px solid var(--line);padding:0 14px;border-radius:var(--r-in);cursor:pointer}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu ul{position:absolute;right:0;top:calc(100% + 8px);list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-in);padding:6px;min-width:160px;z-index:20}
+.menu a{display:block;padding:12px 14px;text-decoration:none;font:400 15px/1 var(--mono);border-radius:8px}
+.menu a:hover{background:var(--panel2)}
+.tools{display:flex;gap:8px}
+@media (max-width:860px){.bar nav{display:none}.menu{display:block}}
+
+/* intro */
+.intro{display:flex;flex-direction:column;justify-content:center;gap:28px}
+.role{font:400 13px/1.3 var(--mono);color:var(--muted)}
+.intro h1{font:600 clamp(40px,5.2vw,76px)/1 var(--display);letter-spacing:-.02em;margin-top:18px;max-width:16ch}
+.intro h1 span{color:var(--accent-text)}
+[data-theme="light"] .intro h1 span{color:var(--ink);background:linear-gradient(transparent 62%,var(--accent) 62%,var(--accent) 92%,transparent 92%)}
+.intro p{font-size:18px;color:var(--muted);max-width:44ch}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 15px/1 var(--sans);padding:14px 18px;border-radius:var(--r-in);text-decoration:none;white-space:nowrap;border:1px solid var(--line);background:var(--panel2);transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+[data-theme="light"] .btn.primary{border-color:#B8891F}
+.btn{min-height:44px}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn:not(.primary):hover{border-color:var(--ink)}
+.now{display:flex;flex-direction:column;gap:14px}
+.now figure{border-radius:var(--r-in);overflow:hidden;background:#0d0f14;border:1px solid var(--line);flex:1;min-height:0}
+.now figure img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.now p{color:var(--muted);font-size:15px}
+.now .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.now h3{font:600 26px/1.1 var(--display)}
+.textlink{font:500 15px/1 var(--sans);text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.textlink:hover{color:var(--accent-text)}
+
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.now{position:relative;justify-content:center}
+.now .stretch{text-decoration:none}
+.now .stretch::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.now:hover{border-color:var(--ink)}
+.now .go{font-weight:500;color:var(--accent-text);white-space:nowrap}
+.screens img,.shots img{width:100%;height:auto;border-radius:var(--r-in);border:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:620px){.shots{grid-template-columns:1fr 1fr}}
+.now .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.now .row h3{margin:0}
+.sys{display:grid;gap:12px;margin:20px 0 0}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.track{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-in);padding:14px;display:grid;gap:6px;align-content:start}
+.track b{font:600 18px/1.1 var(--display)}
+.track span{font-size:14px}
+.track em{font-style:normal;font-size:13px;color:var(--muted)}
+.flow{background:var(--panel2);border-radius:var(--r-in);padding:14px}
+.flow small{display:block;font:400 12px/1 var(--mono);color:var(--muted);margin-bottom:10px}
+.flow ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow li{font-size:14px;font-weight:500;padding:7px 11px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.flow li + li::before{content:"→";margin-right:6px;color:var(--accent-text);font-weight:600}
+.rules{list-style:none;display:grid;gap:6px}
+.rules li{display:flex;gap:10px;font-size:14px}
+.rules li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:6px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:700 12px/1 var(--sans)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-weight:600;font-size:14px;padding:10px 12px;border-radius:var(--r-in);background:var(--panel2);border:1px solid var(--line)}
+@media (max-width:620px){.tracks{grid-template-columns:1fr}.flow li + li::before{content:"↓";}.flow ol{flex-direction:column;align-items:flex-start}}
+.quote{padding:clamp(40px,6vw,88px) clamp(8px,3vw,32px)}
+.quote p{font:600 clamp(30px,4.4vw,64px)/1.05 var(--display);letter-spacing:-.02em;max-width:22ch}
+.quote span{display:block;margin-top:18px;color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.log li.jams{grid-template-columns:148px 1fr auto}
+.thumbs{display:grid;gap:6px}
+@media (max-width:620px){.log li.jams{grid-template-columns:1fr}.thumbs{grid-template-columns:1fr 1fr}}
+/* stats */
+.stat b{display:block;font:600 clamp(34px,3.4vw,48px)/1 var(--display);letter-spacing:-.01em}
+.stat span{display:block;font-size:14px;color:var(--muted);margin-top:10px}
+
+/* case panels */
+.case h3{font:600 clamp(28px,2.6vw,38px)/1.05 var(--display);letter-spacing:-.01em}
+.case .org{font:400 13px/1.3 var(--mono);color:var(--muted);margin:6px 0 14px}
+.case > p{color:var(--muted);max-width:56ch}
+.goals{list-style:none;display:grid;gap:8px;margin:20px 0}
+.goals li{display:flex;align-items:center;gap:14px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-in);padding:12px 14px;font-weight:500}
+.check{flex:none;width:24px;height:24px;border-radius:7px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent);font:700 14px/1 var(--sans)}
+.goals small{margin-left:auto;font:400 12px/1 var(--mono);color:var(--muted);white-space:nowrap}
+.note{font-size:14px;line-height:1.5;color:var(--muted);margin-top:14px}
+.case figure{border-radius:var(--r-in);overflow:hidden;border:1px solid var(--line);margin:20px 0;aspect-ratio:16/9}
+.case figure img{width:100%;height:100%;object-fit:cover;object-position:top}
+.kv{display:flex;gap:28px;margin-top:16px;flex-wrap:wrap}
+.kv b{font:500 26px/1 var(--mono)}
+.kv span{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.case .textlink{display:inline-block;margin-top:18px}
+
+/* builds log */
+.log{list-style:none;display:grid;gap:10px}
+.log li{display:grid;grid-template-columns:148px 1fr auto;gap:18px;align-items:center;padding:10px;border-radius:var(--r-in);background:var(--panel2);border:1px solid transparent;transition:border-color .2s, transform .2s}
+.log li:hover{border-color:var(--line);transform:translateX(3px)}
+.log figure{border-radius:8px;overflow:hidden;aspect-ratio:16/10;background:#0d0f14}
+.log figure img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.log h3{font:600 18px/1.25 var(--sans)}
+.log p{font-size:14px;color:var(--muted)}
+.log .st{font:400 12px/1 var(--mono);color:var(--accent-text);margin-bottom:6px;display:block}
+.log li.feat{grid-template-columns:1fr;gap:14px;padding:16px}
+.log li.feat figure{aspect-ratio:1800/1152}
+.log li.feat .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.log li.feat h3{font:600 30px/1.05 var(--display)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.stack span{font:400 12px/1 var(--mono);padding:6px 9px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+@media (max-width:620px){.log li{grid-template-columns:1fr}.log li .btn{justify-self:start}}
+
+/* pixel panel: 24px originals scaled by whole numbers only (3x and 6x) so pixels stay sharp */
+.pixels{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.pixels figure{background:var(--mat);border-radius:var(--r-in);display:grid;place-items:center;aspect-ratio:1;min-width:0}
+.pixels figure.big{grid-row:span 2;aspect-ratio:auto}
+.pixels img{width:72px;height:72px}
+.pixels .big img{width:144px;height:144px}
+/* writing */
+.pubs{list-style:none;display:grid;gap:10px}
+.pub{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:14px;border-radius:var(--r-in);background:var(--panel2)}
+.pub .yr{font:500 15px/1.5 var(--mono);color:var(--accent-text)}
+.pub a,.pub .t{font-weight:600;line-height:1.35;text-decoration:none}
+.pub a:hover{text-decoration:underline;text-underline-offset:3px}
+.pub p{font-size:14px;color:var(--muted);margin-top:4px}
+.pub b{color:var(--ink);font-weight:600}
+
+/* about */
+.about p{color:var(--muted);margin-bottom:14px}
+.about p strong{color:var(--ink);font-weight:500}
+.about dl{display:grid;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.about dt{font:400 12px/1 var(--mono);color:var(--muted);margin-bottom:4px}
+.about dd{font-size:15px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:end}
+.contact h2.big{font:600 clamp(22px,2.8vw,42px)/1.15 var(--display);letter-spacing:-.01em}
+.contact h2.big a{text-decoration:none;color:var(--accent-text);overflow-wrap:anywhere}
+@media (max-width:620px){.contact h2.big{font-size:20px}}
+.contact h2.big a:hover{text-decoration:underline;text-underline-offset:6px}
+.contact p{color:var(--muted);margin-top:10px}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:860px){.contact{grid-template-columns:1fr}.links{justify-content:flex-start}}
+
+/* load-in */
+@media (prefers-reduced-motion:no-preference){
+  .panel{animation:rise .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+
+/* case study */
+.back{display:inline-flex;align-items:center;min-height:44px;font:500 15px/1 var(--sans);text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--ink)}
+.ch h1{font:600 clamp(40px,6vw,84px)/1 var(--display);letter-spacing:-.02em;margin:6px 0 18px}
+.ch .lede{font-size:19px;max-width:52ch;color:var(--muted)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+.meta div{background:var(--panel2);border-radius:var(--r-in);padding:14px}
+.meta dt{font:400 12px/1 var(--mono);color:var(--muted);margin-bottom:8px}
+.meta dd{font-size:15px}
+@media (max-width:860px){.meta{grid-template-columns:1fr 1fr}}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.strip img,.pair img,.web img{width:100%;height:auto;border-radius:var(--r-in);border:1px solid var(--line)}
+.strip figcaption,.pair figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+@media (max-width:760px){.strip{grid-template-columns:1fr 1fr}}
+.sec h2.t{font:600 clamp(28px,3vw,40px)/1.05 var(--display);letter-spacing:-.01em;margin-bottom:16px}
+.sec p{max-width:66ch;margin-bottom:14px}
+.sec p.big{font:600 clamp(24px,2.6vw,34px)/1.2 var(--display);max-width:30ch}
+.princ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.princ article{background:var(--panel2);border-radius:var(--r-in);padding:18px}
+.princ h3{font:600 20px/1.15 var(--display);margin-bottom:8px}
+.princ p,.princ li{font-size:15px;color:var(--muted)}
+.princ ul{padding-left:18px;display:grid;gap:6px}
+@media (max-width:760px){.princ{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;max-width:640px}
+.dec{display:grid;gap:10px}
+.dec article{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:20px;background:var(--panel2);border-radius:var(--r-in);padding:18px;align-items:start}
+.dec h3{font:600 20px/1.15 var(--display);margin-bottom:8px}
+.dec p{font-size:15px;color:var(--muted);margin:0}
+.dec .m b{display:block;font:600 34px/1 var(--display);color:var(--accent-text)}
+.dec .m span{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+@media (max-width:760px){.dec article{grid-template-columns:1fr}}
+.web{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:760px){.web{grid-template-columns:1fr}.web img{max-width:260px}}
+.list{display:grid;gap:8px;padding-left:18px;max-width:66ch}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="desk">
+  <header class="panel span-12 bar" style="--i:0">
+    <a class="brand" href="/">Giancarlo De Matteis</a>
+    <div class="tools">
+      <a class="toggle" href="/#builds">all builds</a>
+      <button class="toggle" type="button" data-toggle-theme aria-label="Switch colour theme">light</button>
+    </div>
+  </header>
+<main id="main">
+
+  <section class="panel span-12 ch" style="--i:1">
+    <a class="back" href="/#builds">← Back to builds</a>
+    <h1>The Black Cat</h1>
+    <p class="lede">A Tamagotchi for two. Twin devices, one each, with a small pixel-art character that lives on what its owner does during the day.</p>
+    <dl class="meta">
+      <div><dt>role</dt><dd>Product design, pixel art, testing</dd></div>
+      <div><dt>timeline</dt><dd>One month, Nov to Dec 2026</dd></div>
+      <div><dt>status</dt><dd>Shipped, one device in daily use</dd></div>
+      <div><dt>code</dt><dd><a href="https://github.com/zakoten/the-black-cat" rel="noopener">GitHub ↗</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="panel span-12" aria-label="Screens" style="--i:2">
+    <div class="strip">
+      <figure><img src="/assets/blackcat/01-home.png" width="410" height="502" alt="Home: the character, the time and the sky"><figcaption>Home</figcaption></figure>
+      <figure><img src="/assets/blackcat/17-together-gad-violet.png" width="410" height="502" alt="Two characters together when the devices are close"><figcaption>Together, when close</figcaption></figure>
+      <figure><img src="/assets/blackcat/04-home-stats-panel.png" width="410" height="502" alt="Stats panel pulled up over the character"><figcaption>Stats, on demand</figcaption></figure>
+      <figure><img src="/assets/blackcat/20-gesture-received.png" width="410" height="502" alt="A heart received from the partner"><figcaption>A gesture arrives</figcaption></figure>
+      <figure><img src="/assets/blackcat/21-dec17-sealed.png" width="410" height="502" alt="A sealed letter for the anniversary"><figcaption>The sealed letter</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="panel span-12 sec" style="--i:3">
+    <div class="ph"><h2>The brief</h2></div>
+    <p>A gift for my partner: two twin devices with a character each. The two characters know each other. They show up together when we are close, and they can send each other small gestures when we are apart.</p>
+    <p class="big">How do you make both people feel present without turning it into an obligation?</p>
+  </section>
+
+  <section class="panel span-12 sec" style="--i:4">
+    <div class="ph"><h2>Design principles</h2></div>
+    <div class="princ">
+      <article><h3>Your character depends only on you.</h3><p>One indicator, happiness, driven by your own daily tasks and steps. No hunger, no sleep, no death. Skip a day and happiness goes down a bit: no lost levels, no broken streak. My partner can never make my character sad, and I can never make hers sad.</p></article>
+      <article><h3>The other person only ever adds.</h3><ul><li>Gestures from a fixed list. They give no points, so they stay gestures and never become a way to farm points.</li><li>Proximity: when the devices are near, both characters appear. There is nothing to do; being together is enough.</li><li>Visibility: each person sees the other's day on the web app, read-only.</li></ul></article>
+      <article><h3>One special moment a year.</h3><p>On the anniversary each device shows a sealed letter written by the other person weeks before. It cannot be read early.</p></article>
+      <article><h3>Quiet and calm.</h3><p>No sounds, no notification pressure, dark screens (black pixels cost nothing on AMOLED), no screen with more than five choices.</p></article>
+    </div>
+    <div class="pair">
+      <figure><img src="/assets/blackcat/02-mood-sad.png" width="410" height="502" alt="The character with a sad face" loading="lazy"><figcaption>Low happiness: a sad face, nothing lost.</figcaption></figure>
+      <figure><img src="/assets/blackcat/03-mood-happy.png" width="410" height="502" alt="The character with a happy face" loading="lazy"><figcaption>High happiness.</figcaption></figure>
+      <figure><img src="/assets/blackcat/07-messages.png" width="410" height="502" alt="The list of gestures to send" loading="lazy"><figcaption>Gestures, from a fixed list.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="panel span-12 sec" style="--i:5">
+    <div class="ph"><h2>Key decisions</h2></div>
+    <div class="dec">
+      <article><div><h3>Stats hidden in a pull-up panel</h3><p>My first home screens were packed with icons and looked cheap. The screen is tall and small, so the home shows only the character, the time and the sky; the stats slide up when you want them.</p></div><div class="m"><b>3</b><span>things on the home: character, time, sky</span></div></article>
+      <article><div><h3>A sky that follows the real sun and weather</h3><p>The device works out sunrise and sunset from its location and fetches the weather. The character holds an umbrella in the rain and wears a wool hat in the snow. It lives in the same moment of the day as you.</p></div><div class="m"><b>4</b><span>weathers, day and night</span></div></article>
+      <article><div><h3>No backend</h3><p>A managed MQTT broker works as a bulletin board with retained messages: no device, and not the web page, needs to be online at the same time as the others. A task added from the phone at 9 reaches the device whenever it next finds Wi-Fi.</p></div><div class="m"><b>0</b><span>servers of my own</span></div></article>
+      <article><div><h3>Proximity, designed twice</h3><p>The first version only searched for the partner while the screen was on, so the characters split up after a few seconds even in the same room. Now the devices search for 4 seconds when the screen wakes, then agree on a meeting every 10 minutes, even with the screen off; after two missed meetings they part. Tested in a two-device simulation and over a real night.</p></div><div class="m"><b>~3 s</b><span>of radio every 10 minutes, no measurable battery cost</span></div></article>
+      <article><div><h3>Battery: measure first, then fix</h3><p>The first device went from 90% to 7% on a 90-minute commute. Instead of guessing, I added a battery diary on the device, then put the processor to sleep while the screen is off.</p></div><div class="m"><b>2 h → 20 h</b><span>on standby, measured on two nights</span></div></article>
+      <article><div><h3>Ship first, then update over Wi-Fi</h3><p>On delivery day the swipe animation still lagged. I gave the device anyway and kept testing on mine. Updates are signed, install while charging, and roll back on their own if the new version cannot reach the server.</p></div><div class="m"><b>OTA</b><span>signed updates with automatic rollback</span></div></article>
+      <article><div><h3>Security review before sharing anything</h3><p>Before going further I had the code reviewed independently for security, in four rounds of fixes. Credentials stay on the devices, not in the firmware, and the public repository contains no secrets.</p></div><div class="m"><b>4</b><span>rounds of review and fixes</span></div></article>
+    </div>
+    <div class="pair">
+      <figure><img src="/assets/blackcat/13-sky-rain.png" width="410" height="502" alt="Rain: the character holds an umbrella" loading="lazy"><figcaption>Rain</figcaption></figure>
+      <figure><img src="/assets/blackcat/14-sky-snow.png" width="410" height="502" alt="Snow: the character wears a wool hat" loading="lazy"><figcaption>Snow</figcaption></figure>
+      <figure><img src="/assets/blackcat/15-sky-night.png" width="410" height="502" alt="Night sky with stars and moon" loading="lazy"><figcaption>Night</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="panel span-12 sec" style="--i:6">
+    <div class="ph"><h2>The web app</h2></div>
+    <div class="web">
+      <img src="/assets/blackcat/web-phone-profile.jpg" width="600" height="1140" alt="The web app on a phone: the character card, streak and tonight's tasks">
+      <div>
+        <p>A static page, installable on the phone, styled as the entrance of the tavern where the characters live. Each person edits their own tasks and sees how the other's day is going. The anniversary letter is written here, weeks before.</p>
+        <p>Shown with test data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel span-12 sec" style="--i:7">
+    <div class="ph"><h2>Process</h2></div>
+    <ul class="list">
+      <li>A PRD first, with explicit non-goals (no smartwatch features, no health sensors, no phone app) and a minimum version to ship if time ran out.</li>
+      <li>Everything that did not need the hardware was built in a PC simulator while the boards were shipping.</li>
+      <li>Every new screen started as a mockup to choose from, then got built.</li>
+      <li>Every fix was measured before and after. The Wi-Fi scan showed "No networks found" by mistake in 25 of 50 tries; after the fix, 0 of 50.</li>
+      <li>Game rules live apart from the UI and are covered by 245 automated checks.</li>
+      <li>Code written with Claude Code, one step at a time, with me deciding and reviewing.</li>
+    </ul>
+  </section>
+
+  <section class="panel span-12 sec" style="--i:8">
+    <div class="ph"><h2>What I'd do next</h2></div>
+    <ul class="list">
+      <li>A sixth character, Edgar. I dropped him after several attempts rather than ship one I didn't like.</li>
+      <li>Accented letters on the device font, so letters can be written in Italian.</li>
+      <li>The minigame planned for after launch.</li>
+    </ul>
+    <dl class="meta" style="margin-top:24px">
+      <div><dt>hardware</dt><dd>ESP32-S3, 2.06" AMOLED</dd></div>
+      <div><dt>device</dt><dd>C++, Arduino, LVGL 9.3</dd></div>
+      <div><dt>sync</dt><dd>MQTT over TLS, ESP-NOW</dd></div>
+      <div><dt>web</dt><dd>Static app on Cloudflare Pages</dd></div>
+    </dl>
+  </section>
+</main>
+  <footer class="panel span-12 contact" style="--i:9">
+    <div>
+      <h2 class="big"><a href="mailto:giancarlodematteis98@gmail.com">giancarlodematteis98@gmail.com</a></h2>
+      <p>Based in Rome, Italy (CET). Open to full-remote roles.</p>
+    </div>
+    <div class="links">
+      <a class="btn" href="/#builds">← All builds</a>
+    </div>
+  </footer>
+</div>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.querySelector('[data-toggle-theme]');
+  if(!root.dataset.theme) root.dataset.theme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  function label(){btn.textContent=root.dataset.theme==='dark'?'light':'dark'}
+  label();
+  btn.addEventListener('click',function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';label()});
+})();
+</script>
+</body>
+</html>
