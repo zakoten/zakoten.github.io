@@ -16,10 +16,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0D12">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <style>
+@font-face{font-family:'Geist';src:url(/fonts/geist-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Geist';src:url(/fonts/geist-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Geist';src:url(/fonts/geist-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Geist';src:url(/fonts/geist-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url(/fonts/geist-mono-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url(/fonts/geist-mono-500.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Clash Display';src:url(/fonts/clash-500.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Clash Display';src:url(/fonts/clash-600.woff2) format('woff2');font-weight:600;font-display:swap}
 :root{
@@ -208,6 +211,8 @@ header.site .hc{padding:0 18px}
 @media (max-width:860px){header.site nav,header.site .hc{display:none}.menu{display:block}header.site .brand{font-size:18px}}
 html{scroll-padding-top:76px}
 .half{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.legal{font-size:13px;color:var(--muted);margin-top:8px}
+.legal a{text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -379,6 +384,7 @@ html{scroll-padding-top:76px}
     <div>
       <h2 class="big"><a href="mailto:giancarlodematteis98@gmail.com">giancarlodematteis98@gmail.com</a></h2>
       <p>Based in Rome, Italy (CET). Open to full-remote roles and to freelance commissions and collaborations.</p>
+      <p class="legal"><a href="/privacy/">Privacy</a> · No cookies, no tracking.</p>
     </div>
     <div class="links">
       <a class="btn" href="/cv/CV_Giancarlo_De_Matteis_EN.pdf" download>CV, English</a>
