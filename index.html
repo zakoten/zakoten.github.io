@@ -54,21 +54,6 @@ main{display:contents}
 .span-12{grid-column:span 12}.span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-3{grid-column:span 3}
 @media (max-width:980px){.span-7,.span-5,.span-8,.span-4,.span-6{grid-column:span 12}.span-3{grid-column:span 6}}
 
-/* top bar */
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px 12px 20px}
-.brand{font:600 16px/1 var(--sans);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.bar nav ul{display:flex;gap:4px;list-style:none}
-.bar nav a{display:flex;align-items:center;min-height:44px;font:400 14px/1 var(--mono);text-decoration:none;color:var(--muted);padding:0 12px;border-radius:var(--r-in)}
-.bar nav a:hover{background:var(--panel2);color:var(--ink)}
-.toggle{display:inline-flex;align-items:center;min-height:44px;font:400 13px/1 var(--mono);background:var(--panel2);color:var(--ink);border:1px solid var(--line);padding:0 14px;border-radius:var(--r-in);cursor:pointer}
-.menu{display:none;position:relative}
-.menu summary{list-style:none;cursor:pointer}
-.menu summary::-webkit-details-marker{display:none}
-.menu ul{position:absolute;right:0;top:calc(100% + 8px);list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-in);padding:6px;min-width:160px;z-index:20}
-.menu a{display:block;padding:12px 14px;text-decoration:none;font:400 15px/1 var(--mono);border-radius:8px}
-.menu a:hover{background:var(--panel2)}
-.tools{display:flex;gap:8px}
-@media (max-width:860px){.bar nav{display:none}.menu{display:block}}
 
 /* intro */
 .intro{display:flex;flex-direction:column;justify-content:center;gap:28px}
@@ -202,19 +187,47 @@ main{display:contents}
   .panel{animation:rise .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 60ms)}
 }
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+
+/* site header */
+header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.site.scrolled{border-bottom-color:var(--line)}
+.site-in{max-width:var(--max);margin-inline:auto;padding:10px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:20px}
+header.site .brand{font:600 20px/1 var(--display);letter-spacing:-.01em;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header.site .links{display:flex;gap:4px;list-style:none}
+header.site .links a{display:flex;align-items:center;min-height:44px;padding:0 14px;font:500 15px/1 var(--sans);color:var(--muted);text-decoration:none;border-radius:var(--r-in)}
+header.site .links a:hover{color:var(--ink);background:var(--panel)}
+header.site .tools{display:flex;align-items:center;gap:8px}
+header.site .hc{padding:0 18px}
+.icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--r-in);border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 20px/1 var(--sans);cursor:pointer;list-style:none}
+.icon:hover{border-color:var(--ink)}
+.menu{display:none;position:relative}
+.menu summary::-webkit-details-marker{display:none}
+.menu ul{position:absolute;right:0;top:calc(100% + 8px);list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px;min-width:200px;box-shadow:0 20px 40px -20px rgb(0 0 0 / .4)}
+.menu a{display:flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font:500 16px/1 var(--sans);border-radius:var(--r-in)}
+.menu a:hover{background:var(--panel2)}
+@media (max-width:860px){header.site nav,header.site .hc{display:none}.menu{display:block}header.site .brand{font-size:18px}}
+html{scroll-padding-top:76px}
+.half{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="desk">
-  <header class="panel span-12 bar" style="--i:0">
+<header class="site">
+  <div class="site-in">
     <a class="brand" href="#top">Giancarlo De Matteis</a>
-    <nav aria-label="Main"><ul><li><a href="#work">work</a></li><li><a href="#builds">builds</a></li><li><a href="#writing">writing</a></li><li><a href="#about">about</a></li></ul></nav>
+    <nav aria-label="Main">
+      <ul class="links"><li><a href="#work">Work</a></li><li><a href="#builds">Builds</a></li><li><a href="#writing">Writing</a></li><li><a href="#about">About</a></li></ul>
+    </nav>
     <div class="tools">
-      <details class="menu"><summary class="toggle" aria-label="Open menu">menu</summary><ul><li><a href="#work">work</a></li><li><a href="#builds">builds</a></li><li><a href="#writing">writing</a></li><li><a href="#about">about</a></li></ul></details>
-      <button class="toggle" type="button" data-toggle-theme aria-label="Switch colour theme">light</button>
+      <a class="btn primary hc" href="#contact">Contact</a>
+      <button class="icon" type="button" data-toggle-theme aria-label="Switch to dark theme"><span class="half" aria-hidden="true"></span></button>
+      <details class="menu"><summary class="icon" aria-label="Open menu"><span aria-hidden="true">≡</span></summary>
+        <ul><li><a href="#work">Work</a></li><li><a href="#builds">Builds</a></li><li><a href="#writing">Writing</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      </details>
     </div>
-  </header>
+  </div>
+</header>
+<div class="desk">
 <main id="main">
 
   <div class="panel span-7 intro" id="top" style="--i:1">
@@ -379,8 +392,10 @@ main{display:contents}
 (function(){
   var root=document.documentElement, btn=document.querySelector('[data-toggle-theme]');
   if(!root.dataset.theme) root.dataset.theme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  var hd=document.querySelector('header.site');
+  if('IntersectionObserver' in window){var sen=document.createElement('div');sen.style.cssText='position:absolute;top:0;height:1px;width:1px';document.body.prepend(sen);new IntersectionObserver(function(e){hd.classList.toggle('scrolled',!e[0].isIntersecting)}).observe(sen)}
   document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})});
-  function label(){btn.textContent=root.dataset.theme==='dark'?'light':'dark'}
+  function label(){var d=root.dataset.theme==='dark';btn.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme')}
   label();
   btn.addEventListener('click',function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';label()});
 })();
