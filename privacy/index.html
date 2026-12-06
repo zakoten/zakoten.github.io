@@ -7,14 +7,17 @@
 <meta name="description" content="How this site handles personal data: no cookies, no analytics, hosting by GitHub Pages.">
 <link rel="preload" href="/fonts/cabinet-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="/assets/chars/noah.png">
+<link rel="alternate" hreflang="en" href="https://giancarlodematteis.com/privacy/">
+<link rel="alternate" hreflang="it" href="https://giancarlodematteis.com/it/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://giancarlodematteis.com/privacy/">
 <link rel="canonical" href="https://giancarlodematteis.com/privacy/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://giancarlodematteis.com/privacy/">
 <meta property="og:title" content="Privacy · Giancarlo De Matteis">
-<meta property="og:description" content="A pixel-art Tamagotchi for two on twin ESP32 devices: design principles, key decisions and what I measured.">
+<meta property="og:description" content="How this site handles personal data: no cookies, no analytics, hosting by GitHub Pages.">
 <meta property="og:image" content="https://giancarlodematteis.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B0D12">
+<meta name="theme-color" content="#131313">
 
 <style>
 @font-face{font-family:'Cabinet Grotesk';src:url(/fonts/cabinet-500.woff2) format('woff2');font-weight:500;font-display:swap}
@@ -28,14 +31,14 @@
 @font-face{font-family:'Geist Mono';src:url(/fonts/geist-mono-latin.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
 :root{
-  --bg:#EDEFF3; --panel:#FFFFFF; --panel2:#F3F4F7; --ink:#10131A; --muted:#525A6A; --line:#D8DBE3;
-  --accent:#F2C14E; --accent-text:#8A5A00; --on-accent:#1A1406; --mat:#E4E7EE;
+  --bg:#F0F0F0; --panel:#FFFFFF; --panel2:#F5F5F5; --ink:#151515; --muted:#555555; --line:#DCDCDC;
+  --accent:#F2C14E; --accent-text:#8A5A00; --on-accent:#1A1406; --mat:#E5E5E5;
   --sans:"Satoshi", system-ui, sans-serif; --mono:"Geist Mono", ui-monospace, monospace; --display:"Cabinet Grotesk", var(--sans);
   --r:16px; --r-in:10px; --max:1360px; --gutter:clamp(12px,3vw,32px); --gap:14px;
 }
 [data-theme="dark"]{
-  --bg:#0B0D12; --panel:#131720; --panel2:#1A1F2B; --ink:#E7E9EF; --muted:#8E95A7; --line:#242A38;
-  --accent-text:#F2C14E; --mat:#3A4254;
+  --bg:#131313; --panel:#1B1B1B; --panel2:#232323; --ink:#EDEDED; --muted:#A3A3A3; --line:#2F2F2F;
+  --accent-text:#F2C14E; --mat:#383838;
 }
 /* Shape rule: panels 16px, everything inside a panel (media, buttons, rows) 10px. */
 *{box-sizing:border-box;margin:0;padding:0}
@@ -76,7 +79,7 @@ main{display:contents}
 .btn.primary:hover{filter:brightness(1.06)}
 .btn:not(.primary):hover{border-color:var(--ink)}
 .now{display:flex;flex-direction:column;gap:14px}
-.now figure{border-radius:var(--r-in);overflow:hidden;background:#0d0f14;border:1px solid var(--line);flex:1;min-height:0}
+.now figure{border-radius:var(--r-in);overflow:hidden;background:#101010;border:1px solid var(--line);flex:1;min-height:0}
 .now figure img{width:100%;height:100%;object-fit:cover;object-position:left top}
 .now p{color:var(--muted);font-size:15px}
 .now .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -142,7 +145,7 @@ main{display:contents}
 .log{list-style:none;display:grid;gap:10px}
 .log li{display:grid;grid-template-columns:148px 1fr auto;gap:18px;align-items:center;padding:10px;border-radius:var(--r-in);background:var(--panel2);border:1px solid transparent;transition:border-color .2s, transform .2s}
 .log li:hover{border-color:var(--line);transform:translateX(3px)}
-.log figure{border-radius:8px;overflow:hidden;aspect-ratio:16/10;background:#0d0f14}
+.log figure{border-radius:8px;overflow:hidden;aspect-ratio:16/10;background:#101010}
 .log figure img{width:100%;height:100%;object-fit:cover;object-position:left top}
 .log h3{font:600 18px/1.25 var(--sans)}
 .log p{font-size:14px;color:var(--muted)}
@@ -257,6 +260,13 @@ html{scroll-padding-top:76px}
 .lang{display:flex;gap:8px;margin-top:14px}
 .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:4px 8px 20px;color:var(--muted);font-size:14px}
 .base a{color:var(--ink);font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+
+.lang-sw{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:var(--r-in);border:1px solid var(--line);text-decoration:none;font:500 13px/1 var(--mono);color:var(--muted)}
+.lang-sw span{color:var(--ink)}
+.lang-sw b{font-weight:500}
+.lang-sw span::after{content:"/";margin-left:6px;color:var(--line)}
+.lang-sw:hover{border-color:var(--ink);color:var(--ink)}
+.base{align-items:center}
 </style>
 </head>
 <body>
@@ -268,6 +278,7 @@ html{scroll-padding-top:76px}
       <ul class="links"><li><a href="/#work">Work</a></li><li><a href="/#builds">Builds</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#about">About</a></li></ul>
     </nav>
     <div class="tools">
+      <a class="lang-sw" href="/it/privacy/" hreflang="it" lang="it" aria-label="Leggi in italiano"><span aria-hidden="true">EN</span><b>IT</b></a>
       <a class="btn primary hc" href="/#contact">Contact</a>
       <button class="icon" type="button" data-toggle-theme aria-label="Switch to dark theme"><span class="half" aria-hidden="true"></span></button>
       <details class="menu"><summary class="icon" aria-label="Open menu"><span aria-hidden="true">≡</span></summary>
@@ -282,7 +293,6 @@ html{scroll-padding-top:76px}
     <a class="back" href="/">← Home</a>
     <h1>Privacy</h1>
     <p class="upd">Last updated: 6 December 2026</p>
-    <div class="lang"><a class="btn" href="#it">Versione italiana</a></div>
     <h2 class="t">Who is responsible</h2>
     <p>This is the personal portfolio of Giancarlo De Matteis, Rome, Italy, who is the data controller. Contact: <a href="mailto:giancarlodematteis98@gmail.com">giancarlodematteis98@gmail.com</a>.</p>
     <h2 class="t">What this site does not do</h2>
@@ -296,22 +306,7 @@ html{scroll-padding-top:76px}
     <h2 class="t">Your rights</h2>
     <p>Under the GDPR you can ask for access to, correction or deletion of your data, restrict or object to its processing, and complain to a supervisory authority. In Italy that is the <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>. For data held in GitHub's logs, GitHub is the one who can act on it.</p>
   </section>
-  <section class="panel span-12 legal" id="it" lang="it" style="--i:2">
-    <h1>Privacy</h1>
-    <p class="upd">Ultimo aggiornamento: 6 dicembre 2026</p>
-    <h2 class="t">Chi è il titolare</h2>
-    <p>Questo è il portfolio personale di Giancarlo De Matteis, Roma, titolare del trattamento. Contatto: <a href="mailto:giancarlodematteis98@gmail.com">giancarlodematteis98@gmail.com</a>.</p>
-    <h2 class="t">Cosa questo sito non fa</h2>
-    <ul><li>Nessun cookie, nessuno strumento di analisi, nessun tracciamento, nessuna pubblicità.</li><li>Nessun modulo di contatto. I moduli del prototipo Operators Academy sono dimostrativi: quello che scrivi resta nel tuo browser e non viene inviato né salvato.</li><li>Font e immagini sono serviti da questo sito, quindi il tuo browser non contatta Google o altre terze parti mentre lo leggi.</li></ul>
-    <h2 class="t">Hosting</h2>
-    <p>Il sito è ospitato su GitHub Pages, gestito da GitHub, Inc. (USA). Quando apri una pagina, GitHub riceve dati tecnici come il tuo indirizzo IP e le informazioni del browser, e può conservarli nei suoi log per far funzionare e proteggere il servizio. GitHub tratta questi dati come descritto nella sua <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">informativa privacy</a>, compresi i trasferimenti negli Stati Uniti. La base giuridica è il mio legittimo interesse a pubblicare e proteggere questo sito (art. 6, par. 1, lett. f del GDPR).</p>
-    <h2 class="t">Se mi scrivi</h2>
-    <p>Uso il tuo indirizzo e il tuo messaggio solo per risponderti, e li conservo per il tempo necessario alla conversazione.</p>
-    <h2 class="t">Link ad altri siti</h2>
-    <p>I link a LinkedIn, ORCID, GitHub, itch.io e alle riviste aprono altri siti, con le loro informative.</p>
-    <h2 class="t">I tuoi diritti</h2>
-    <p>In base al GDPR puoi chiedere l'accesso ai tuoi dati, la rettifica o la cancellazione, limitarne il trattamento od opporti, e presentare reclamo al <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>. Per i dati nei log di GitHub, è GitHub a poter intervenire.</p>
-  </section>
+
 </main>
   <div class="base span-12"><span>© 2026 Giancarlo De Matteis</span><a href="/privacy/">Privacy policy</a></div>
 </div>
