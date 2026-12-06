@@ -309,6 +309,22 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
   .px-panel .pixels figure,.px-panel .pixels figure.big{aspect-ratio:auto}
   .px-panel .pixels figure.big{grid-column:1;grid-row:1/span 2}
 }
+
+/* work: one heading, two cases on a shared grid so matching parts start at the same height */
+.work{border-top:1px solid var(--line);padding-top:clamp(28px,3vw,40px)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);column-gap:clamp(28px,4vw,64px);row-gap:12px}
+.cases .case{grid-row:span 7;display:grid;grid-template-rows:subgrid;align-content:start}
+.cases .case > *{margin:0;align-self:start}
+.cases h3{font:600 clamp(28px,2.6vw,38px)/1.05 var(--display);letter-spacing:-.01em}
+.cases .org{font:400 13px/1.3 var(--mono);color:var(--muted)}
+.cases .desc{color:var(--muted);max-width:56ch;margin-bottom:8px}
+.cases figure.sys{grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:12px;margin:0;aspect-ratio:auto;border:0;overflow:visible}
+.cases .tracks,.cases .chips,.cases .flow,.cases .rules{align-self:start}
+.cases .note{margin-top:4px}
+.cases .kv{margin-top:4px}
+@media (max-width:900px){.cases{grid-template-columns:1fr;grid-template-rows:none;row-gap:12px}.cases .case + .case{margin-top:40px}}
+.cases .chips{align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+.cases .chips span{display:flex;align-items:center;padding:12px 14px;font:600 16px/1.2 var(--display)}
 </style>
 </head>
 <body>
@@ -364,40 +380,42 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
     </dl>
   </section>
 
-  <article class="panel span-7 case" id="work" style="--i:7">
-    <div class="ph"><h2>Lavori</h2><span class="aside">ELIS Innovation Hub</span></div>
-    <h3>Il sistema di gamification di OneSquare</h3>
-    <p class="org">Da settembre 2025 a oggi</p>
-    <p>Ho scritto da solo il design della gamification di OneSquare. L'obiettivo era rendere la collaborazione visibile e gratificante senza trasformarla in una gara. Quasi tutto è già attivo.</p>
-    <figure class="sys" aria-label="Schema del sistema di gamification di OneSquare">
-      <div class="tracks">
-        <div class="track"><b>Percorso impatto</b><span>Le collaborazioni, legate agli Obiettivi di Sviluppo Sostenibile</span><em>Pubblico, classifiche divise per ruolo, solo top 10</em></div>
-        <div class="track"><b>Percorso padronanza</b><span>Quanto conosci la piattaforma</span><em>Visibile solo a te, scende quando esce una nuova funzione</em></div>
-      </div>
-      <div class="flow" aria-label="Quando si sbloccano i pacchetti di missioni">
-        <small>I pacchetti di missioni si sbloccano al</small>
-        <ol><li>primo accesso</li><li>primo contributo</li><li>ingresso in un'iniziativa</li><li>nuovo livello</li></ol>
-      </div>
-      <ul class="rules"><li>I punti registrano, non spingono.</li><li>Soglie di livello proporzionate alla dimensione dell'azienda.</li><li>Fuori dalla top 10 vedi il tuo punteggio, non la posizione.</li></ul>
-    </figure>
-    <p class="note">L'interfaccia è di un partner di design esterno. Il progetto è sotto NDA, quindi questo è il sistema, non le schermate.</p>
-  </article>
-
-  <article class="panel span-5 case" style="--i:8">
-    <div class="ph"><span class="aside">Link Campus University</span></div>
-    <h3>Apprendimento gamificato</h3>
-    <p class="org">2023-2025</p>
-    <p>Corsi MOOC e la piattaforma Future Work 4's (Erasmus+) su Moodle, progettati attorno alla motivazione e basati sulla mia ricerca pubblicata sul flipped learning gamificato.</p>
-    <figure class="sys" aria-label="Schema della progettazione gamificata dei corsi">
-      <div class="chips"><span>Green Skills</span><span>Digital Skills</span><span>Entrepreneurship</span><span>Social &amp; Career Skills</span></div>
-      <div class="flow">
-        <small>Ogni corso, costruito con il plugin Level Up</small>
-        <ol><li>obiettivi chiari</li><li>missioni</li><li>punti</li><li>livelli e ricompense</li></ol>
-      </div>
-      <ul class="rules"><li>Corsi in autonomia: la motivazione deve venire dal corso stesso.</li><li>Design basato sulla mia ricerca sul flipped learning gamificato.</li></ul>
-    </figure>
-    <div class="kv"><div><b>4</b><span>percorsi di corso</span></div><div><b>Erasmus+</b><span>progetto Future Work 4's</span></div></div>
-  </article>
+  <section class="work span-12" id="work" aria-labelledby="work-h" style="--i:7">
+    <div class="ph"><h2 id="work-h">Lavori</h2></div>
+    <div class="cases">
+      <article class="case">
+        <h3>Il sistema di gamification di OneSquare</h3>
+        <p class="org">ELIS Innovation Hub, da settembre 2025 a oggi</p>
+        <p class="desc">Ho scritto da solo il design della gamification di OneSquare. L'obiettivo era rendere la collaborazione visibile e gratificante senza trasformarla in una gara. Quasi tutto è già attivo.</p>
+        <figure class="sys" aria-label="Schema del sistema di gamification di OneSquare">
+          <div class="tracks">
+            <div class="track"><b>Percorso impatto</b><span>Le collaborazioni, legate agli Obiettivi di Sviluppo Sostenibile</span><em>Pubblico, classifiche divise per ruolo, solo top 10</em></div>
+            <div class="track"><b>Percorso padronanza</b><span>Quanto conosci la piattaforma</span><em>Visibile solo a te, scende quando esce una nuova funzione</em></div>
+          </div>
+          <div class="flow" aria-label="Quando si sbloccano i pacchetti di missioni">
+            <small>I pacchetti di missioni si sbloccano al</small>
+            <ol><li>primo accesso</li><li>primo contributo</li><li>ingresso in un'iniziativa</li><li>nuovo livello</li></ol>
+          </div>
+          <ul class="rules"><li>I punti registrano, non spingono.</li><li>Soglie di livello proporzionate alla dimensione dell'azienda.</li><li>Fuori dalla top 10 vedi il tuo punteggio, non la posizione.</li></ul>
+        </figure>
+        <p class="note">L'interfaccia è di un partner di design esterno. Il progetto è sotto NDA, quindi questo è il sistema, non le schermate.</p>
+      </article>
+      <article class="case">
+        <h3>Apprendimento gamificato</h3>
+        <p class="org">Link Campus University, 2023-2025</p>
+        <p class="desc">Corsi MOOC e la piattaforma Future Work 4's (Erasmus+) su Moodle, progettati attorno alla motivazione e basati sulla mia ricerca pubblicata sul flipped learning gamificato.</p>
+        <figure class="sys" aria-label="Schema della progettazione gamificata dei corsi">
+          <div class="chips"><span>Green Skills</span><span>Digital Skills</span><span>Entrepreneurship</span><span>Social &amp; Career Skills</span></div>
+          <div class="flow">
+            <small>Ogni corso, costruito con il plugin Level Up</small>
+            <ol><li>obiettivi chiari</li><li>missioni</li><li>punti</li><li>livelli e ricompense</li></ol>
+          </div>
+          <ul class="rules"><li>Corsi in autonomia: la motivazione deve venire dal corso stesso.</li><li>Design basato sulla mia ricerca sul flipped learning gamificato.</li></ul>
+        </figure>
+        <div class="kv"><div><b>4</b><span>percorsi di corso</span></div><div><b>Erasmus+</b><span>progetto Future Work 4's</span></div></div>
+      </article>
+    </div>
+  </section>
 
   <div class="quote span-12" style="--i:9">
     <p>“Il tuo personaggio dipende solo da te. L'altra persona può solo aggiungere.”</p>

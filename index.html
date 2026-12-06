@@ -308,6 +308,22 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
   .px-panel .pixels figure,.px-panel .pixels figure.big{aspect-ratio:auto}
   .px-panel .pixels figure.big{grid-column:1;grid-row:1/span 2}
 }
+
+/* work: one heading, two cases on a shared grid so matching parts start at the same height */
+.work{border-top:1px solid var(--line);padding-top:clamp(28px,3vw,40px)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);column-gap:clamp(28px,4vw,64px);row-gap:12px}
+.cases .case{grid-row:span 7;display:grid;grid-template-rows:subgrid;align-content:start}
+.cases .case > *{margin:0;align-self:start}
+.cases h3{font:600 clamp(28px,2.6vw,38px)/1.05 var(--display);letter-spacing:-.01em}
+.cases .org{font:400 13px/1.3 var(--mono);color:var(--muted)}
+.cases .desc{color:var(--muted);max-width:56ch;margin-bottom:8px}
+.cases figure.sys{grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:12px;margin:0;aspect-ratio:auto;border:0;overflow:visible}
+.cases .tracks,.cases .chips,.cases .flow,.cases .rules{align-self:start}
+.cases .note{margin-top:4px}
+.cases .kv{margin-top:4px}
+@media (max-width:900px){.cases{grid-template-columns:1fr;grid-template-rows:none;row-gap:12px}.cases .case + .case{margin-top:40px}}
+.cases .chips{align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+.cases .chips span{display:flex;align-items:center;padding:12px 14px;font:600 16px/1.2 var(--display)}
 </style>
 </head>
 <body>
@@ -363,40 +379,42 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
     </dl>
   </section>
 
-  <article class="panel span-7 case" id="work" style="--i:7">
-    <div class="ph"><h2>Work</h2><span class="aside">ELIS Innovation Hub</span></div>
-    <h3>OneSquare gamification system</h3>
-    <p class="org">Sep 2025 to now</p>
-    <p>I wrote the gamification design for OneSquare on my own. The goal was to make collaboration visible and rewarding without turning it into a race. Almost all of it is now live.</p>
-    <figure class="sys" aria-label="Diagram of the OneSquare gamification system">
-      <div class="tracks">
-        <div class="track"><b>Impact track</b><span>Collaborations, mapped to the Sustainable Development Goals</span><em>Public, leaderboards split by role, top 10 only</em></div>
-        <div class="track"><b>Mastery track</b><span>How well you know the platform</span><em>Private to you, drops when a new feature ships</em></div>
-      </div>
-      <div class="flow" aria-label="When mission packs unlock">
-        <small>Mission packs unlock at</small>
-        <ol><li>first login</li><li>first contribution</li><li>joining an initiative</li><li>a new level</li></ol>
-      </div>
-      <ul class="rules"><li>Points record, they don't drive.</li><li>Level thresholds scaled to company size.</li><li>Outside the top 10 you see your score, not your rank.</li></ul>
-    </figure>
-    <p class="note">The interface is by an external design partner. The project is under NDA, so this is the system, not the screens.</p>
-  </article>
-
-  <article class="panel span-5 case" style="--i:8">
-    <div class="ph"><span class="aside">Link Campus University</span></div>
-    <h3>Gamified learning</h3>
-    <p class="org">2023-2025</p>
-    <p>MOOC courses and the Future Work 4's (Erasmus+) platform on Moodle, designed around motivation and grounded in my published research on gamified flipped learning.</p>
-    <figure class="sys" aria-label="Diagram of the gamified course design">
-      <div class="chips"><span>Green Skills</span><span>Digital Skills</span><span>Entrepreneurship</span><span>Social &amp; Career Skills</span></div>
-      <div class="flow">
-        <small>Every course, built on the Level Up plugin</small>
-        <ol><li>clear objectives</li><li>missions</li><li>points</li><li>levels and rewards</li></ol>
-      </div>
-      <ul class="rules"><li>Self-paced, so motivation has to come from the course itself.</li><li>Design drawn from my research on gamified flipped learning.</li></ul>
-    </figure>
-    <div class="kv"><div><b>4</b><span>course tracks</span></div><div><b>Erasmus+</b><span>Future Work 4's project</span></div></div>
-  </article>
+  <section class="work span-12" id="work" aria-labelledby="work-h" style="--i:7">
+    <div class="ph"><h2 id="work-h">Work</h2></div>
+    <div class="cases">
+      <article class="case">
+        <h3>OneSquare gamification system</h3>
+        <p class="org">ELIS Innovation Hub, Sep 2025 to now</p>
+        <p class="desc">I wrote the gamification design for OneSquare on my own. The goal was to make collaboration visible and rewarding without turning it into a race. Almost all of it is now live.</p>
+        <figure class="sys" aria-label="Diagram of the OneSquare gamification system">
+          <div class="tracks">
+            <div class="track"><b>Impact track</b><span>Collaborations, mapped to the Sustainable Development Goals</span><em>Public, leaderboards split by role, top 10 only</em></div>
+            <div class="track"><b>Mastery track</b><span>How well you know the platform</span><em>Private to you, drops when a new feature ships</em></div>
+          </div>
+          <div class="flow" aria-label="When mission packs unlock">
+            <small>Mission packs unlock at</small>
+            <ol><li>first login</li><li>first contribution</li><li>joining an initiative</li><li>a new level</li></ol>
+          </div>
+          <ul class="rules"><li>Points record, they don't drive.</li><li>Level thresholds scaled to company size.</li><li>Outside the top 10 you see your score, not your rank.</li></ul>
+        </figure>
+        <p class="note">The interface is by an external design partner. The project is under NDA, so this is the system, not the screens.</p>
+      </article>
+      <article class="case">
+        <h3>Gamified learning</h3>
+        <p class="org">Link Campus University, 2023-2025</p>
+        <p class="desc">MOOC courses and the Future Work 4's (Erasmus+) platform on Moodle, designed around motivation and grounded in my published research on gamified flipped learning.</p>
+        <figure class="sys" aria-label="Diagram of the gamified course design">
+          <div class="chips"><span>Green Skills</span><span>Digital Skills</span><span>Entrepreneurship</span><span>Social &amp; Career Skills</span></div>
+          <div class="flow">
+            <small>Every course, built on the Level Up plugin</small>
+            <ol><li>clear objectives</li><li>missions</li><li>points</li><li>levels and rewards</li></ol>
+          </div>
+          <ul class="rules"><li>Self-paced, so motivation has to come from the course itself.</li><li>Design drawn from my research on gamified flipped learning.</li></ul>
+        </figure>
+        <div class="kv"><div><b>4</b><span>course tracks</span></div><div><b>Erasmus+</b><span>Future Work 4's project</span></div></div>
+      </article>
+    </div>
+  </section>
 
   <div class="quote span-12" style="--i:9">
     <p>“Your character depends only on you. The other person can only ever add.”</p>
