@@ -119,7 +119,7 @@ IT = {
 "Future Work 4's gamified MOOC": "Il MOOC gamificato di Future Work 4's",
 "A self-paced MOOC in four tracks on Moodle, designed around motivation and grounded in my published research on gamified flipped learning.": "Un MOOC in autonomia, in quattro percorsi su Moodle, progettato attorno alla motivazione e basato sulla mia ricerca pubblicata sul flipped learning gamificato.",
 "My role": "Il mio ruolo",
-"The gamification system. The interface is by an external design partner, and the project is under NDA, so this is the system, not the screens.": "Il sistema di gamification. L'interfaccia è di un partner di design esterno, e il progetto è sotto NDA, quindi qui c'è il sistema, non le schermate.",
+"The gamification system and the requirements. I met every area of ELIS Innovation Hub to find out what they needed from OneSquare, and turned it into needs reports for the partner building it. The interface is by that partner, and the project is under NDA, so this is the system, not the screens.": "Il sistema di gamification e i requisiti. Ho incontrato tutte le aree di ELIS Innovation Hub per capire cosa serviva loro in OneSquare, e l'ho trasformato in report sulle necessità per il partner che la sviluppava. L'interfaccia è di quel partner, e il progetto è sotto NDA, quindi qui c'è il sistema, non le schermate.",
 "The learning experience and the gamification on Moodle, within the Erasmus+ project Future Work 4's.": "L'esperienza di apprendimento e la gamification su Moodle, all'interno del progetto Erasmus+ Future Work 4's.",
 "No teacher to keep you going, so motivation has to come from the course itself.": "Nessun docente a tenerti il ritmo, quindi la motivazione deve venire dal corso stesso.",
 # ---- case study
