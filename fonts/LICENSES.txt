@@ -1,0 +1,4 @@
+Fonts served from this site:
+- Clash Display, Indian Type Foundry, ITF Free Font License (fontshare.com)
+- Geist and Geist Mono, Vercel, SIL Open Font License 1.1
+- Inter, Rasmus Andersson, SIL Open Font License 1.1
