@@ -300,6 +300,14 @@ html{scroll-padding-top:76px}
 .lang-sw span::after{content:"/";margin-left:6px;color:var(--line)}
 .lang-sw:hover{border-color:var(--ink);color:var(--ink)}
 html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
+
+/* pixel art matches the About column height on desktop */
+@media (min-width:981px){
+  .px-panel{align-self:stretch;display:flex;flex-direction:column}
+  .px-panel .pixels{flex:1;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;min-height:0}
+  .px-panel .pixels figure,.px-panel .pixels figure.big{aspect-ratio:auto}
+  .px-panel .pixels figure.big{grid-column:1;grid-row:1/span 2}
+}
 </style>
 </head>
 <body>
