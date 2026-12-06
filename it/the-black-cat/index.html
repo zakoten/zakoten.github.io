@@ -16,7 +16,7 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="The Black Cat, un Tamagotchi per due · Giancarlo De Matteis">
 <meta property="og:description" content="Un Tamagotchi in pixel art per due, su dispositivi ESP32 gemelli: principi di design, decisioni chiave e cosa ho misurato.">
-<meta property="og:image" content="https://giancarlodematteis.com/assets/og.png">
+<meta property="og:image" content="https://giancarlodematteis.com/assets/og-it.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#131313">
 
@@ -271,6 +271,17 @@ html{scroll-padding-top:76px}
 .lang-sw b{font-weight:500}
 .lang-sw span::after{content:"/";margin-left:6px;color:var(--line)}
 .lang-sw:hover{border-color:var(--ink);color:var(--ink)}
+
+/* open layout, same language as the home: boxes only around objects */
+.desk{row-gap:clamp(28px,4vw,56px)}
+.panel.ch,.panel.sec,.panel.legal,.panel.contact,section.panel[aria-label="Screens"]{background:none;border:0;border-radius:0;box-shadow:none;padding-left:0;padding-right:0}
+.panel.sec,.panel.contact{border-top:1px solid var(--line);padding-top:clamp(28px,3vw,40px)}
+.panel.ch{padding-top:clamp(16px,3vh,40px);padding-bottom:0}
+.ch h1{font-size:clamp(48px,7vw,112px);letter-spacing:-.025em}
+.ch .lede{font-size:clamp(18px,1.5vw,22px)}
+.sec .ph h2{font:600 clamp(28px,3vw,40px)/1 var(--display);letter-spacing:-.01em;color:var(--ink);text-transform:none}
+.sec .ph{margin-bottom:20px}
+.strip img{border-radius:14px}
 </style>
 </head>
 <body>

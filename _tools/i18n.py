@@ -265,6 +265,8 @@ def convert(src, path):
     s = s.replace('href="/the-black-cat/', 'href="/it/the-black-cat/').replace('href="/privacy/', 'href="/it/privacy/')
     # language switch: point back to English (after the link rewrite above)
     s = re.sub(r'<a class="lang-sw"[^>]*>.*?</a>', f'<a class="lang-sw" href="{path}" hreflang="en" lang="en" aria-label="Read in English"><span aria-hidden="true">IT</span><b>EN</b></a>', s, count=1, flags=re.S)
+    # link preview image in Italian
+    s = s.replace('https://giancarlodematteis.com/assets/og.png', 'https://giancarlodematteis.com/assets/og-it.png')
     # hero CV button downloads the Italian CV
     s = s.replace('<a class="btn" href="/cv/CV_Giancarlo_De_Matteis_EN.pdf" download>Download CV</a>', '<a class="btn" href="/cv/CV_Giancarlo_De_Matteis_IT.pdf" download>Download CV</a>')
     # theme switch labels set by the script
