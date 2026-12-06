@@ -116,6 +116,12 @@ IT = {
 "Lyre, a vampire in a dark hood and red jacket": "Lyre, un vampiro con cappuccio scuro e giacca rossa",
 "Sylvia, a character with long white hair and a flower clip": "Sylvia, un personaggio con i capelli lunghi bianchi e un fermaglio a fiore",
 "MA thesis, Interaction Design, Link Campus University.": "Tesi magistrale, Interaction Design, Link Campus University.",
+"Future Work 4's gamified MOOC": "Il MOOC gamificato di Future Work 4's",
+"A self-paced MOOC in four tracks on Moodle, designed around motivation and grounded in my published research on gamified flipped learning.": "Un MOOC in autonomia, in quattro percorsi su Moodle, progettato attorno alla motivazione e basato sulla mia ricerca pubblicata sul flipped learning gamificato.",
+"My role": "Il mio ruolo",
+"The gamification system. The interface is by an external design partner, and the project is under NDA, so this is the system, not the screens.": "Il sistema di gamification. L'interfaccia è di un partner di design esterno, e il progetto è sotto NDA, quindi qui c'è il sistema, non le schermate.",
+"The learning experience and the gamification on Moodle, within the Erasmus+ project Future Work 4's.": "L'esperienza di apprendimento e la gamification su Moodle, all'interno del progetto Erasmus+ Future Work 4's.",
+"No teacher to keep you going, so motivation has to come from the course itself.": "Nessun docente a tenerti il ritmo, quindi la motivazione deve venire dal corso stesso.",
 # ---- case study
 "The Black Cat, a Tamagotchi for two · Giancarlo De Matteis": "The Black Cat, un Tamagotchi per due · Giancarlo De Matteis",
 "A pixel-art Tamagotchi for two on twin ESP32 devices: design principles, key decisions and what I measured.": "Un Tamagotchi in pixel art per due, su dispositivi ESP32 gemelli: principi di design, decisioni chiave e cosa ho misurato.",
