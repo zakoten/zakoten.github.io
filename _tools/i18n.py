@@ -6,7 +6,7 @@ The script stops and lists every English string it could not translate.
 """
 import re, sys, html, os
 
-PAGES = {'index.html': '/', 'the-black-cat/index.html': '/the-black-cat/', 'privacy/index.html': '/privacy/'}
+PAGES = {'index.html': '/', 'the-black-cat/index.html': '/the-black-cat/', 'workskin-lab/index.html': '/workskin-lab/', 'privacy/index.html': '/privacy/'}
 
 # English text (as it reads on the page) -> Italian
 IT = {
@@ -184,6 +184,47 @@ IT = {
 "co-design": "co-design",
 "ux / ui": "ux / ui",
 "prototype": "prototipo",
+"Workskin Lab, an AO3 work skin checker · Giancarlo De Matteis": "Workskin Lab, un controllo per le work skin di AO3 · Giancarlo De Matteis",
+"A browser tool that checks AO3 work skins with the archive's own rules: how the rules were ported from Ruby and how the port is tested.": "Uno strumento nel browser che controlla le work skin di AO3 con le regole dell'archivio: come le regole sono state riscritte da Ruby e come la riscrittura viene verificata.",
+"← Back to projects": "← Torna ai progetti",
+"A browser tool that checks an AO3 work skin before you save it, with the archive's own rules, and shows the work page with your skin on it.": "Uno strumento nel browser che controlla una work skin di AO3 prima che tu la salvi, con le regole dell'archivio, e mostra la pagina dell'opera con la tua skin applicata.",
+"Design and development": "Design e sviluppo",
+"Live, open source": "Online, open source",
+"tool": "strumento",
+"Workskin Lab: a text-message work skin in the editor, the verdict and the preview of the work page": "Workskin Lab: una work skin a messaggi di testo nell'editor, il verdetto e l'anteprima della pagina dell'opera",
+"The problem": "Il problema",
+"AO3 lets writers style their works with a work skin, a small CSS file. It rejects the whole skin for a single line it does not accept, and quietly changes other things when it saves. General CSS playgrounds accept anything, so you find out only on AO3, one error at a time.": "AO3 permette di dare uno stile alle proprie opere con una work skin, un piccolo file CSS. Rifiuta l'intera skin per una sola riga che non accetta, e al salvataggio modifica altre cose senza dirlo. Gli editor CSS generici accettano tutto, quindi lo scopri solo su AO3, un errore alla volta.",
+"Can you know, before you press Save, exactly what AO3 will do?": "Si può sapere, prima di premere Salva, esattamente cosa farà AO3?",
+"AO3's own rules, not generic CSS": "Le regole di AO3, non CSS generico",
+"The rules, limits, error messages and stylesheets are extracted from AO3's public source code, otwarchive, at a pinned commit that the page shows in its footer. The validator and the HTML cleaner are a JavaScript port of the Ruby originals.": "Regole, limiti, messaggi di errore e fogli di stile sono estratti dal codice pubblico di AO3, otwarchive, a un commit fissato che la pagina mostra in fondo. Il validatore e il pulitore dell'HTML sono una riscrittura in JavaScript degli originali in Ruby.",
+"pinned otwarchive commit, shown on the page": "commit di otwarchive fissato, mostrato sulla pagina",
+"Port it, then prove it": "Riscriverlo, poi dimostrarlo",
+"The port is compared with the output of the real Ruby code. The saved comparison covers thousands of CSS inputs, and on every push GitHub Actions runs the Ruby code again for both CSS and HTML.": "La riscrittura viene confrontata con i risultati del vero codice Ruby. Il confronto salvato copre migliaia di input CSS, e a ogni push GitHub Actions esegue di nuovo il codice Ruby, sia per il CSS sia per l'HTML.",
+"CSS inputs in the saved comparison": "input CSS nel confronto salvato",
+"Notice when AO3 changes": "Accorgersi quando AO3 cambia",
+"Each hand-ported Ruby file is tracked by a hash. If AO3 changes one of them, a test fails and says which file to read again.": "Ogni file Ruby riscritto a mano è tracciato con un hash. Se AO3 ne cambia uno, un test fallisce e indica quale file rileggere.",
+"Ruby files tracked by hash": "file Ruby tracciati con un hash",
+"Never freeze the browser": "Non bloccare mai il browser",
+"Some CSS values make a naive validator run for minutes. A test pastes those values in and fails if checking any of them takes too long.": "Alcuni valori CSS fanno girare un validatore ingenuo per minuti. Un test li incolla uno per uno e fallisce se il controllo di uno di essi dura troppo.",
+"for each pathological value, on slow CI machines": "per ogni valore patologico, anche sulle macchine lente della CI",
+"Familiar, but not pretending": "Familiare, ma senza fingere",
+"The page is laid out like AO3's own skin form, with AO3's open source stylesheets, so it feels familiar. It has no AO3 logo or site header, and says plainly that it is an unofficial tool.": "La pagina è impaginata come il modulo delle skin di AO3, con i fogli di stile open source di AO3, così risulta familiare. Non ha il logo né l'intestazione di AO3, e dice chiaramente che è uno strumento non ufficiale.",
+"Unofficial": "Non ufficiale",
+"stated on the page and in the code": "dichiarato sulla pagina e nel codice",
+"Nothing leaves your device": "Niente esce dal tuo dispositivo",
+"Everything runs in the browser: no server, no tracking, no analytics. Images and embeds in your work load from their own sites only if you tick \"Load remote files\". The draft stays in the browser, with Export to keep a copy.": "Tutto gira nel browser: nessun server, nessun tracciamento, nessuno strumento di analisi. Immagini e contenuti incorporati nell'opera si caricano dai loro siti solo se spunti \"Load remote files\". La bozza resta nel browser, con Export per tenerne una copia.",
+"Where it can still differ": "Dove può ancora differire",
+"A very complex CSS value can pass here and still be rejected by AO3, which allows one second to check each value. The tool does not apply that limit.": "Un valore CSS molto complesso può passare qui ed essere comunque rifiutato da AO3, che concede un secondo per controllare ogni valore. Lo strumento non applica quel limite.",
+"The preview shows the work only, without AO3's header, comments or buttons. Fonts depend on your device.": "L'anteprima mostra solo l'opera, senza l'intestazione, i commenti o i bottoni di AO3. I font dipendono dal tuo dispositivo.",
+"Embedded players appear but do not play, because the preview runs no scripts.": "I player incorporati compaiono ma non si avviano, perché l'anteprima non esegue script.",
+"Users can report any other difference with a dedicated issue template on GitHub.": "Chi trova un'altra differenza può segnalarla con un modello di issue dedicato su GitHub.",
+"language": "linguaggio",
+"editor": "editor",
+"tests": "test",
+"Node test runner, Ruby oracle in CI": "Test runner di Node, oracolo Ruby nella CI",
+"licence": "licenza",
+"GPL-2.0 or later": "GPL-2.0 o successiva",
+"Screen": "Schermata",
 # ---- case study
 "The Black Cat, a Tamagotchi for two · Giancarlo De Matteis": "The Black Cat, un Tamagotchi per due · Giancarlo De Matteis",
 "A pixel-art Tamagotchi for two on twin ESP32 devices: design principles, key decisions and what I measured.": "Un Tamagotchi in pixel art per due, su dispositivi ESP32 gemelli: principi di design, decisioni chiave e cosa ho misurato.",
@@ -285,7 +326,7 @@ IT = {
 ". For data held in GitHub's logs, GitHub is the one who can act on it.": ". Per i dati nei log di GitHub, è GitHub a poter intervenire.",
 }
 # Strings that read the same in both languages (names, tags, numbers, symbols)
-SAME = set("""Giancarlo De Matteis|website|≡|LinkedIn|GitHub|ORCID|ResearchGate|Email|Email: hello@giancarlodematteis.com|The Black Cat|4|300+|3|2|0|ELIS Innovation Hub|Link Campus University|Link Campus University, 2023-2025|2023-2025|Green Skills|Digital Skills|Entrepreneurship|Social & Career Skills|Erasmus+|esp32-s3|c++ / lvgl|mqtt over tls|esp-now|ota updates|DeskDex|Il Condominio ↗|Hold My Hand ↗|UI/UX & Gamification Designer, ELIS Innovation Hub|Pixel art|peer-reviewed|2026|2024|G. De Matteis|hello@giancarlodematteis.com|CV (EN)|CV (IT)|© 2026 Giancarlo De Matteis|Home|~3 s|2 h → 20 h|OTA|hardware|ESP32-S3, 2.06" AMOLED|C++, Arduino, LVGL 9.3|web|GitHub ↗|← Home|Privacy|Privacy · Giancarlo De Matteis|Hosting|.|Garante per la protezione dei dati personali|Beyond One-Size-Fits-All: A Systematic Literature Review of Adaptive Gamification Strategies and Frameworks in the Age of AI|B. Botte, G. Marinensi,|, S. Bakkes, H. Aarts, R. Veltkamp. Games and Learning Alliance (GALA).|From Theory to Practice: A Systematic Literature Review of Gamified Flipped Learning in Higher Education|G. Marinensi, M. Di Lallo,|, R. Pizolli, M. Romero Carbonell. Italian Journal of Educational Technology, 32(3).|L'innovazione dei Servizi Pubblici attraverso l'Intelligenza Artificiale|A. Opromolla, L. Parisi,|, R. Pizolli, L. Trodini. Mediascapes Journal, 23(1).|Adaptive Gamification: A systematic literature review|EN|IT|Read in English|Il Condominio|Hold My Hand If I Get Scared|MelonJam 6|Il Condominio ↗|Hold My Hand If I Get Scared ↗|Operators Academy landing ↗|Design|Open source|Workskin Lab|blimpy ↗|python|astropy|pytest|PR #287 ↗|Issue #284 ↗|−0°|Commit ↗|claude code|typescript|Workskin Lab ↗|javascript|vite|za-code-ten ↗|claude code plugins|typescript hooks|node.js|DeskDex ↗|GDPR|PR #90 ↗|The Black Cat ↗|android webview|mqtt|vanilla js|f-ck_data_brokers|python / json|Pull request #90 ↗|Issue #89 ↗""".split('|'))
+SAME = set("""Giancarlo De Matteis|website|≡|LinkedIn|GitHub|ORCID|ResearchGate|Email|Email: hello@giancarlodematteis.com|The Black Cat|4|300+|3|2|0|ELIS Innovation Hub|Link Campus University|Link Campus University, 2023-2025|2023-2025|Green Skills|Digital Skills|Entrepreneurship|Social & Career Skills|Erasmus+|esp32-s3|c++ / lvgl|mqtt over tls|esp-now|ota updates|DeskDex|Il Condominio ↗|Hold My Hand ↗|UI/UX & Gamification Designer, ELIS Innovation Hub|Pixel art|peer-reviewed|2026|2024|G. De Matteis|hello@giancarlodematteis.com|CV (EN)|CV (IT)|© 2026 Giancarlo De Matteis|Home|~3 s|2 h → 20 h|OTA|hardware|ESP32-S3, 2.06" AMOLED|C++, Arduino, LVGL 9.3|web|GitHub ↗|← Home|Privacy|Privacy · Giancarlo De Matteis|Hosting|.|Garante per la protezione dei dati personali|Beyond One-Size-Fits-All: A Systematic Literature Review of Adaptive Gamification Strategies and Frameworks in the Age of AI|B. Botte, G. Marinensi,|, S. Bakkes, H. Aarts, R. Veltkamp. Games and Learning Alliance (GALA).|From Theory to Practice: A Systematic Literature Review of Gamified Flipped Learning in Higher Education|G. Marinensi, M. Di Lallo,|, R. Pizolli, M. Romero Carbonell. Italian Journal of Educational Technology, 32(3).|L'innovazione dei Servizi Pubblici attraverso l'Intelligenza Artificiale|A. Opromolla, L. Parisi,|, R. Pizolli, L. Trodini. Mediascapes Journal, 23(1).|Adaptive Gamification: A systematic literature review|EN|IT|Read in English|1|6,330|9|< 250 ms|JavaScript, Vite|CodeMirror, parse5|Open the tool ↗|Il Condominio|Hold My Hand If I Get Scared|MelonJam 6|Il Condominio ↗|Hold My Hand If I Get Scared ↗|Operators Academy landing ↗|Design|Open source|Workskin Lab|blimpy ↗|python|astropy|pytest|PR #287 ↗|Issue #284 ↗|−0°|Commit ↗|claude code|typescript|Workskin Lab ↗|javascript|vite|za-code-ten ↗|claude code plugins|typescript hooks|node.js|DeskDex ↗|GDPR|PR #90 ↗|The Black Cat ↗|android webview|mqtt|vanilla js|f-ck_data_brokers|python / json|Pull request #90 ↗|Issue #89 ↗""".split('|'))
 
 ATTRS = ('alt', 'aria-label', 'title')
 missing = set()
@@ -321,7 +362,7 @@ def convert(src, path):
     s = re.sub(r'(<title>)([^<]*)(</title>)', lambda m: m.group(1) + tr(m.group(2)) + m.group(3), s)
     # internal links to the Italian pages
     s = re.sub(r'href="/(#[^"]*)?"', lambda m: f'href="/it/{m.group(1) or ""}"', s)
-    s = s.replace('href="/the-black-cat/', 'href="/it/the-black-cat/').replace('href="/privacy/', 'href="/it/privacy/')
+    s = s.replace('href="/the-black-cat/', 'href="/it/the-black-cat/').replace('href="/privacy/', 'href="/it/privacy/').replace('href="/workskin-lab/', 'href="/it/workskin-lab/')
     # language switch: point back to English (after the link rewrite above)
     s = re.sub(r'<a class="lang-sw"[^>]*>.*?</a>', f'<a class="lang-sw" href="{path}" hreflang="en" lang="en" aria-label="Read in English"><span aria-hidden="true">IT</span><b>EN</b></a>', s, count=1, flags=re.S)
     # link preview image in Italian
