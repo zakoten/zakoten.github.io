@@ -339,6 +339,22 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 .contrib .st{font:400 12px/1 var(--mono);color:var(--accent-text)}
 .contrib .acts{display:flex;flex-direction:column;gap:8px}
 @media (max-width:760px){.contrib{grid-template-columns:1fr}.contrib .acts{flex-direction:row;flex-wrap:wrap}}
+
+.oss-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.oss-group{display:grid;gap:10px;align-content:start}
+.oss .g-h{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.oss-item{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-in);padding:16px 18px;display:grid;gap:8px}
+.oss-item h4{font:600 19px/1.2 var(--display)}
+.oss-item h4 a{text-decoration:none}
+.oss-item h4 a:hover{color:var(--accent-text)}
+.oss-item p{font-size:15px;color:var(--muted);margin:0}
+.oss-item .by{font:400 12px/1.4 var(--mono)}
+.oss-item .stack{margin-top:2px}
+.oss-item .links{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:flex-start}
+.oss-item .links a{display:inline-flex;align-items:center;min-height:32px;font-weight:500;color:var(--ink);text-underline-offset:3px}
+.oss-item .links a:hover{color:var(--accent-text)}
+@media (max-width:860px){.oss-groups{grid-template-columns:1fr}}
+.oss-item > *{justify-self:start}
 </style>
 </head>
 <body>
@@ -475,21 +491,31 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 
   <section class="oss span-12" id="open-source" aria-labelledby="oss-h">
     <div class="ph"><h2 id="oss-h">Open source</h2></div>
-    <article class="contrib">
-      <div class="c-main">
-        <span class="st">contribution, merged</span>
-        <h3>f-ck_data_brokers</h3>
-        <p class="org">A Python tool by gary23w to exercise GDPR rights with data brokers</p>
-        <p>I added four Italian data brokers to more_brokers.json: Aimon, Unleadmited, Media GVP and Clean Energy Consulting. Each entry cites the company's own page where it says it sells, rents or shares personal data.</p>
-        <p>I opened issue #89 first with the research: twelve companies examined, four proposed, the others left to the maintainer with my reasons. Then pull request #90, merged into main after the maintainer checked every source.</p>
-        <div class="stack"><span>primary-source research</span><span>GDPR and Garante decisions</span><span>working within another project's rules</span><span>python / json</span></div>
+    <div class="oss-groups">
+      <div class="oss-group">
+        <h3 class="g-h">My open source software</h3>
+        <article class="oss-item">
+          <h4><a href="https://github.com/zakoten/the-black-cat" rel="noopener">The Black Cat ↗</a></h4>
+          <p>A pixel-art Tamagotchi for two on twin ESP32 devices.</p>
+          <div class="stack"><span>c++ / lvgl</span><span>mqtt</span></div>
+        </article>
+        <article class="oss-item">
+          <h4><a href="https://github.com/zakoten/deskdex" rel="noopener">DeskDex ↗</a></h4>
+          <p>An old Android phone turned into a gamified desk dashboard.</p>
+          <div class="stack"><span>vanilla js</span><span>android webview</span></div>
+        </article>
       </div>
-      <div class="acts">
-        <a class="btn" href="https://github.com/gary23w/f-ck_data_brokers/pull/90" rel="noopener">Pull request #90 ↗</a>
-        <a class="btn" href="https://github.com/gary23w/f-ck_data_brokers/issues/89" rel="noopener">Issue #89 ↗</a>
-        <a class="btn" href="https://github.com/gary23w/f-ck_data_brokers/commit/32e5c02fd4a41a883ceb5dfff1f2ef389889528f" rel="noopener">Merged commit ↗</a>
+      <div class="oss-group">
+        <h3 class="g-h">Contributions</h3>
+        <article class="oss-item">
+          <h4>f-ck_data_brokers</h4>
+          <p class="by">A Python tool by gary23w to exercise GDPR rights with data brokers</p>
+          <p>Added four Italian data brokers to more_brokers.json, each backed by the company's own page saying it sells, rents or shares personal data. Research first in an issue (twelve companies examined, four proposed), then a pull request merged after the maintainer checked every source.</p>
+          <div class="stack"><span>primary-source research</span><span>GDPR</span><span>python / json</span></div>
+          <p class="links"><a href="https://github.com/gary23w/f-ck_data_brokers/pull/90" rel="noopener">PR #90 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/issues/89" rel="noopener">Issue #89 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/commit/32e5c02fd4a41a883ceb5dfff1f2ef389889528f" rel="noopener">Merged commit ↗</a></p>
+        </article>
       </div>
-    </article>
+    </div>
   </section>
 
   <section class="panel span-7 about" id="about" aria-labelledby="a-h" style="--i:12">

@@ -340,6 +340,22 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 .contrib .st{font:400 12px/1 var(--mono);color:var(--accent-text)}
 .contrib .acts{display:flex;flex-direction:column;gap:8px}
 @media (max-width:760px){.contrib{grid-template-columns:1fr}.contrib .acts{flex-direction:row;flex-wrap:wrap}}
+
+.oss-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.oss-group{display:grid;gap:10px;align-content:start}
+.oss .g-h{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.oss-item{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-in);padding:16px 18px;display:grid;gap:8px}
+.oss-item h4{font:600 19px/1.2 var(--display)}
+.oss-item h4 a{text-decoration:none}
+.oss-item h4 a:hover{color:var(--accent-text)}
+.oss-item p{font-size:15px;color:var(--muted);margin:0}
+.oss-item .by{font:400 12px/1.4 var(--mono)}
+.oss-item .stack{margin-top:2px}
+.oss-item .links{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:flex-start}
+.oss-item .links a{display:inline-flex;align-items:center;min-height:32px;font-weight:500;color:var(--ink);text-underline-offset:3px}
+.oss-item .links a:hover{color:var(--accent-text)}
+@media (max-width:860px){.oss-groups{grid-template-columns:1fr}}
+.oss-item > *{justify-self:start}
 </style>
 </head>
 <body>
@@ -476,21 +492,31 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 
   <section class="oss span-12" id="open-source" aria-labelledby="oss-h">
     <div class="ph"><h2 id="oss-h">Open source</h2></div>
-    <article class="contrib">
-      <div class="c-main">
-        <span class="st">contributo, unito al progetto</span>
-        <h3>f-ck_data_brokers</h3>
-        <p class="org">Uno strumento in Python di gary23w per esercitare i diritti GDPR verso i data broker</p>
-        <p>Ho aggiunto quattro data broker italiani a more_brokers.json: Aimon, Unleadmited, Media GVP e Clean Energy Consulting. Ogni voce cita la pagina ufficiale dell'azienda in cui dichiara di vendere, noleggiare o cedere dati personali.</p>
-        <p>Prima ho aperto la issue #89 con la ricerca: dodici aziende esaminate, quattro proposte, le altre lasciate al maintainer con i motivi. Poi la pull request #90, unita nel main dopo che il maintainer ha verificato ogni fonte.</p>
-        <div class="stack"><span>ricerca su fonti primarie</span><span>GDPR e provvedimenti del Garante</span><span>lavoro con le regole di un progetto altrui</span><span>python / json</span></div>
+    <div class="oss-groups">
+      <div class="oss-group">
+        <h3 class="g-h">I miei progetti open source</h3>
+        <article class="oss-item">
+          <h4><a href="https://github.com/zakoten/the-black-cat" rel="noopener">The Black Cat ↗</a></h4>
+          <p>Un Tamagotchi in pixel art per due, su dispositivi ESP32 gemelli.</p>
+          <div class="stack"><span>c++ / lvgl</span><span>mqtt</span></div>
+        </article>
+        <article class="oss-item">
+          <h4><a href="https://github.com/zakoten/deskdex" rel="noopener">DeskDex ↗</a></h4>
+          <p>Un vecchio telefono Android trasformato in una dashboard da scrivania gamificata.</p>
+          <div class="stack"><span>vanilla js</span><span>android webview</span></div>
+        </article>
       </div>
-      <div class="acts">
-        <a class="btn" href="https://github.com/gary23w/f-ck_data_brokers/pull/90" rel="noopener">Pull request #90 ↗</a>
-        <a class="btn" href="https://github.com/gary23w/f-ck_data_brokers/issues/89" rel="noopener">Issue #89 ↗</a>
-        <a class="btn" href="https://github.com/gary23w/f-ck_data_brokers/commit/32e5c02fd4a41a883ceb5dfff1f2ef389889528f" rel="noopener">Commit nel main ↗</a>
+      <div class="oss-group">
+        <h3 class="g-h">Contributi</h3>
+        <article class="oss-item">
+          <h4>f-ck_data_brokers</h4>
+          <p class="by">Uno strumento in Python di gary23w per esercitare i diritti GDPR verso i data broker</p>
+          <p>Ho aggiunto quattro data broker italiani a more_brokers.json, ognuno con la pagina ufficiale dell'azienda che dichiara di vendere, noleggiare o cedere dati personali. Prima la ricerca in una issue (dodici aziende esaminate, quattro proposte), poi una pull request unita dopo che il maintainer ha verificato ogni fonte.</p>
+          <div class="stack"><span>ricerca su fonti primarie</span><span>GDPR</span><span>python / json</span></div>
+          <p class="links"><a href="https://github.com/gary23w/f-ck_data_brokers/pull/90" rel="noopener">PR #90 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/issues/89" rel="noopener">Issue #89 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/commit/32e5c02fd4a41a883ceb5dfff1f2ef389889528f" rel="noopener">Commit nel main ↗</a></p>
+        </article>
       </div>
-    </article>
+    </div>
   </section>
 
   <section class="panel span-7 about" id="about" aria-labelledby="a-h" style="--i:12">
