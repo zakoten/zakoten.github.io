@@ -387,6 +387,11 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 .oss-card .th-px img{object-fit:cover;object-position:center 62%}
 .oss-card .th-px{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px;background:#0a0a0a}
 .oss-card .th-px img{width:auto;height:100%;object-fit:contain;border-radius:6px}
+.oss-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.oss-card .by{font:400 12px/1.4 var(--mono);color:var(--muted)}
+.oss-card .stack + .links{margin-top:0}
+@media (max-width:860px){.oss-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.oss-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -539,6 +544,10 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
       <article class="oss-card">
         <figure class="th th-type" aria-hidden="true"><b>4</b><span>Italian data brokers added</span></figure>
         <div class="body"><span class="kind">contribution</span><h4>f-ck_data_brokers</h4><p>Four Italian data brokers added to gary23w's GDPR tool, each backed by the company's own page, merged after the maintainer checked every source.</p><p class="links"><a href="https://github.com/gary23w/f-ck_data_brokers/pull/90" rel="noopener">PR #90 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/issues/89" rel="noopener">Issue #89 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/commit/32e5c02fd4a41a883ceb5dfff1f2ef389889528f" rel="noopener">Commit ↗</a></p></div>
+      </article>
+      <article class="oss-card">
+        <figure class="th th-type" aria-hidden="true"><b>&minus;0&deg;</b><span>declination sign kept in .fil headers</span></figure>
+        <div class="body"><span class="kind">contribution, in review</span><h4><a href="https://github.com/UCBerkeleySETI/blimpy" rel="noopener">blimpy ↗</a></h4><p class="by">UC Berkeley SETI Research Center</p><p>Fixed two bugs in to_sigproc_angle() that wrote wrong coordinates into .fil headers: the sign was lost for declinations between -1&deg; and 0&deg;, and seconds with a very small fraction were written wrong. Includes round-trip tests.</p><div class="stack"><span>python</span><span>astropy</span><span>pytest</span></div><p class="links"><a href="https://github.com/UCBerkeleySETI/blimpy/pull/287" rel="noopener">PR #287 ↗</a><a href="https://github.com/UCBerkeleySETI/blimpy/issues/284" rel="noopener">Issue #284 ↗</a><a href="https://github.com/UCBerkeleySETI/blimpy" rel="noopener">Code ↗</a></p></div>
       </article>
       <article class="oss-card">
         <figure class="th th-btn"><img src="/assets/oss/za-code-ten-button.png" width="420" height="40" alt="The Plan or review with Opus button above the Claude Code prompt box" loading="lazy"></figure>
