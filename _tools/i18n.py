@@ -159,6 +159,13 @@ IT = {
 "declination sign kept in .fil headers": "segno della declinazione conservato negli header .fil",
 "UC Berkeley SETI Research Center": "UC Berkeley SETI Research Center",
 "Fixed two bugs in to_sigproc_angle() that wrote wrong coordinates into .fil headers: the sign was lost for declinations between -1° and 0°, and seconds with a very small fraction were written wrong. Includes round-trip tests.": "Ho corretto due errori in to_sigproc_angle() che facevano scrivere coordinate sbagliate negli header .fil: il segno si perdeva per le declinazioni tra -1° e 0°, e i secondi con una frazione molto piccola venivano scritti in modo errato. Con test di round-trip.",
+"Giancarlo De Matteis, designer and developer": "Giancarlo De Matteis, designer e sviluppatore",
+"Designer and developer for gamification and web tools. I design and build software around motivation.": "Designer e sviluppatore per gamification e strumenti web. Progetto e sviluppo software attorno alla motivazione.",
+"Designer and developer, gamification and web tools": "Designer e sviluppatore, gamification e strumenti web",
+"I design and build software around": "Progetto e sviluppo software attorno alla",
+"Gamification systems, web tools and the research behind them, taken from the first idea to working code.": "Sistemi di gamification, strumenti web e la ricerca che c'è dietro, portati dalla prima idea al codice funzionante.",
+"years designing and building products around motivation": "anni a progettare e sviluppare prodotti attorno alla motivazione",
+"open source contributions, one merged and one in review": "contributi open source, uno accettato e uno in revisione",
 # ---- case study
 "The Black Cat, a Tamagotchi for two · Giancarlo De Matteis": "The Black Cat, un Tamagotchi per due · Giancarlo De Matteis",
 "A pixel-art Tamagotchi for two on twin ESP32 devices: design principles, key decisions and what I measured.": "Un Tamagotchi in pixel art per due, su dispositivi ESP32 gemelli: principi di design, decisioni chiave e cosa ho misurato.",
