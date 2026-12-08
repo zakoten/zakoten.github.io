@@ -340,7 +340,7 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 .contrib .acts{display:flex;flex-direction:column;gap:8px}
 @media (max-width:760px){.contrib{grid-template-columns:1fr}.contrib .acts{flex-direction:row;flex-wrap:wrap}}
 
-.oss-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.oss-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .oss-group{display:grid;gap:10px;align-content:start}
 .oss .g-h{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
 .oss-item{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-in);padding:16px 18px;display:grid;gap:8px}
@@ -355,6 +355,7 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 .oss-item .links a:hover{color:var(--accent-text)}
 @media (max-width:860px){.oss-groups{grid-template-columns:1fr}}
 .oss-item > *{justify-self:start}
+@media (max-width:1100px) and (min-width:861px){.oss-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -513,6 +514,14 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
           <p>Added four Italian data brokers to more_brokers.json, each backed by the company's own page saying it sells, rents or shares personal data. Research first in an issue (twelve companies examined, four proposed), then a pull request merged after the maintainer checked every source.</p>
           <div class="stack"><span>primary-source research</span><span>GDPR</span><span>python / json</span></div>
           <p class="links"><a href="https://github.com/gary23w/f-ck_data_brokers/pull/90" rel="noopener">PR #90 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/issues/89" rel="noopener">Issue #89 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/commit/32e5c02fd4a41a883ceb5dfff1f2ef389889528f" rel="noopener">Merged commit ↗</a></p>
+        </article>
+      </div>
+      <div class="oss-group">
+        <h3 class="g-h">AI skills and plugins</h3>
+        <article class="oss-item">
+          <h4><a href="https://github.com/zakoten/za-code-ten" rel="noopener">za-code-ten ↗</a></h4>
+          <p>A Claude Code plugin marketplace. Its main plugin, opusplan-desktop, brings the terminal's opusplan setting to the desktop app: Opus plans, Sonnet builds. A second one, rtk-check, warns when a token-saving tool is missing.</p>
+          <div class="stack"><span>claude code plugins</span><span>typescript hooks</span><span>node.js</span></div>
         </article>
       </div>
     </div>
