@@ -393,6 +393,19 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 .oss-card .stack + .links{margin-top:0}
 @media (max-width:860px){.oss-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.oss-grid{grid-template-columns:1fr}}
+
+/* projects filters */
+.proj-h{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.flt{font:500 14px/1 var(--sans);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.flt:hover{color:var(--ink);border-color:var(--ink)}
+.flt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.work #builds{margin-top:clamp(24px,3vw,40px)}
+[data-tags][hidden]{display:none!important}
+.cases:has(> .case:not([hidden]):only-of-type){grid-template-columns:1fr}
+.empty{color:var(--muted);margin-top:16px}
+@media (min-width:861px){#work .log{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:861px){#work .log li:not(.feat) figure{aspect-ratio:16/7}#work .log li.jams .thumbs figure{aspect-ratio:16/9}}
 </style>
 </head>
 <body>
@@ -401,14 +414,14 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
   <div class="site-in">
     <a class="brand" href="#top">Giancarlo De Matteis</a>
     <nav aria-label="Principale">
-      <ul class="links"><li><a href="#work">Lavori</a></li><li><a href="#builds">Progetti</a></li><li><a href="#writing">Pubblicazioni</a></li><li><a href="#about">Chi sono</a></li></ul>
+      <ul class="links"><li><a href="#work">Progetti</a></li><li><a href="#open-source">Open source</a></li><li><a href="#writing">Pubblicazioni</a></li><li><a href="#about">Chi sono</a></li></ul>
     </nav>
     <div class="tools">
       <a class="lang-sw" href="/" hreflang="en" lang="en" aria-label="Read in English"><span aria-hidden="true">IT</span><b>EN</b></a>
       <a class="btn primary hc" href="#contact">Contatti</a>
       <button class="icon" type="button" data-toggle-theme aria-label="Passa al tema scuro"><span class="half" aria-hidden="true"></span></button>
       <details class="menu"><summary class="icon" aria-label="Apri il menu"><span aria-hidden="true">≡</span></summary>
-        <ul><li><a href="#work">Lavori</a></li><li><a href="#builds">Progetti</a></li><li><a href="#writing">Pubblicazioni</a></li><li><a href="#about">Chi sono</a></li><li><a href="#contact">Contatti</a></li></ul>
+        <ul><li><a href="#work">Progetti</a></li><li><a href="#open-source">Open source</a></li><li><a href="#writing">Pubblicazioni</a></li><li><a href="#about">Chi sono</a></li><li><a href="#contact">Contatti</a></li></ul>
       </details>
     </div>
   </div>
@@ -449,9 +462,16 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
   </section>
 
   <section class="work span-12" id="work" aria-labelledby="work-h" style="--i:7">
-    <div class="ph"><h2 id="work-h">Lavori</h2></div>
+    <div class="ph proj-h"><h2 id="work-h">Progetti</h2>
+      <div class="filters" role="group" aria-label="Filtra i progetti">
+        <button type="button" class="flt" data-f="all" aria-pressed="true">Tutti</button>
+        <button type="button" class="flt" data-f="design" aria-pressed="false">Design</button>
+        <button type="button" class="flt" data-f="code" aria-pressed="false">Codice</button>
+        <button type="button" class="flt" data-f="research" aria-pressed="false">Ricerca</button>
+      </div>
+    </div>
     <div class="cases">
-      <article class="case">
+      <article class="case" data-tags="design">
         <h3>Il sistema di gamification di OneSquare</h3>
         <p class="org">ELIS Innovation Hub, da settembre 2025 a oggi</p>
         <p class="desc">Ho scritto da solo il design della gamification di OneSquare. L'obiettivo era rendere la collaborazione visibile e gratificante senza trasformarla in una gara. Quasi tutto è già attivo.</p>
@@ -468,7 +488,7 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
         </figure>
         <p class="part"><b>Il mio ruolo</b> Il sistema di gamification e i requisiti. Ho incontrato tutte le aree di ELIS Innovation Hub per capire cosa serviva loro in OneSquare, e l'ho trasformato in report sulle necessità per il partner che la sviluppava. L'interfaccia è di quel partner, e il progetto è sotto NDA, quindi qui c'è il sistema, non le schermate.</p>
       </article>
-      <article class="case">
+      <article class="case" data-tags="design research">
         <h3>Il MOOC gamificato di Future Work 4's</h3>
         <p class="org">Link Campus University, 2023-2025</p>
         <p class="desc">Un MOOC in autonomia, in quattro percorsi su Moodle, progettato attorno alla motivazione e basato sulla mia ricerca pubblicata sul flipped learning gamificato.</p>
@@ -483,17 +503,8 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
         <p class="part"><b>Il mio ruolo</b> Ricerca e design all'Applied Games Lab della Link Campus University, all'interno del progetto Erasmus+ Future Work 4's. Ho co-firmato la revisione sul flipped learning gamificato e l'ho usata per progettare l'esperienza di apprendimento e la gamification su Moodle, in cinque lingue: inglese, italiano, greco, ceco e bulgaro. Ho anche anonimizzato e analizzato i dati dei corsi: circa 1.000 completamenti nei quattro corsi.</p>
       </article>
     </div>
-  </section>
-
-  <div class="quote span-12" style="--i:9">
-    <p>“Il tuo personaggio dipende solo da te. L'altra persona può solo aggiungere.”</p>
-    <span>La regola alla base di The Black Cat, un Tamagotchi per due.</span>
-  </div>
-
-  <section class="panel span-12" id="builds" aria-labelledby="b-h" style="--i:9">
-    <div class="ph"><h2 id="b-h">Progetti</h2></div>
-    <ul class="log">
-      <li class="feat">
+    <ul class="log" id="builds">
+      <li class="feat" data-tags="code design">
         <div class="shots">
           <img src="/assets/blackcat/01-home.png" width="410" height="502" alt="Schermata principale: il personaggio, l&#x27;ora e un cielo che segue il sole vero" loading="lazy">
           <img src="/assets/blackcat/19-together-noah-lyre.png" width="410" height="502" alt="Due personaggi insieme quando i dispositivi sono vicini" loading="lazy">
@@ -509,39 +520,40 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
         <p class="note">Codice scritto con Claude Code, un passo alla volta, con me che decido e rivedo.</p>
         <div class="stack"><span>esp32-s3</span><span>c++ / lvgl</span><span>mqtt over tls</span><span>esp-now</span><span>ota updates</span></div>
       </li>
-      <li>
+      <li data-tags="code">
         <figure><img src="/assets/deskdex-main.jpg" width="1600" height="778" alt="DeskDex: orologio, meteo, timer di concentrazione e obiettivi del giorno" loading="lazy"></figure>
         <div><span class="st">funzionante, open source</span><h3>DeskDex</h3><p>Un vecchio Galaxy S8 trasformato in una dashboard da scrivania. Ogni obiettivo completato nutre un compagno in pixel art.</p></div>
         <a class="btn" href="https://github.com/zakoten/deskdex" rel="noopener">Codice ↗</a>
       </li>
-      <li>
+      <li data-tags="code">
+        <figure><img src="/assets/oss/workskinlab.jpg" width="800" height="500" alt="Workskin Lab: una work skin nell&#x27;editor, il verdetto e l&#x27;anteprima della pagina" loading="lazy"></figure>
+        <div><span class="st">strumento online, open source</span><h3>Workskin Lab</h3><p>Controlla le work skin di AO3 con le regole dell'archivio, riscritte dal suo codice Ruby e verificate con test contro l'originale.</p></div>
+        <div class="acts"><a class="btn" href="https://workskinlab-for-ao3.pages.dev/" rel="noopener">Apri ↗</a><a class="btn" href="https://github.com/zakoten/workskinlab-for-ao3" rel="noopener">Codice ↗</a></div>
+      </li>
+      <li data-tags="design code">
         <figure><img src="/assets/proto-operators.jpg" width="1440" height="825" alt="Landing page di Operators Academy" loading="lazy"></figure>
         <div><span class="st">prototipo online</span><h3>Landing di Operators Academy</h3><p>Progettata e prototipata in meno di 6 ore, con flussi cliccabili di iscrizione e prenotazione.</p></div>
         <a class="btn" href="/rapid-prototype/">Apri ↗</a>
       </li>
-      <li class="jams">
+      <li class="jams" data-tags="design code">
         <div class="thumbs"><figure><img src="/assets/game-condominio.jpg" width="740" height="416" alt="Schermata iniziale di Il Condominio" loading="lazy"></figure><figure><img src="/assets/game-holdmyhand.jpg" width="740" height="416" alt="Una scena di Hold My Hand If I Get Scared" loading="lazy"></figure></div>
         <div><span class="st">due game jam</span><h3>Il Condominio e Hold My Hand If I Get Scared</h3><p>Un GDR 2D satirico costruito in una settimana (design, pixel art, codice), e un gioco per la MelonJam 6 come co-designer e pixel artist.</p></div>
         <div class="acts"><a class="btn" href="https://crowleyy98.itch.io/il-condominio" rel="noopener">Il Condominio ↗</a><a class="btn" href="https://mvrek.itch.io/hold-my-hand-if-i-get-scared" rel="noopener">Hold My Hand ↗</a></div>
       </li>
     </ul>
+    <p class="empty" hidden>Nessun progetto con questa etichetta.</p>
   </section>
+
+  <div class="quote span-12" style="--i:9">
+    <p>“Il tuo personaggio dipende solo da te. L'altra persona può solo aggiungere.”</p>
+    <span>La regola alla base di The Black Cat, un Tamagotchi per due.</span>
+  </div>
+
+
 
   <section class="oss span-12" id="open-source" aria-labelledby="oss-h">
     <div class="ph"><h2 id="oss-h">Open source</h2></div>
     <div class="oss-grid">
-      <article class="oss-card">
-        <figure class="th th-px"><img src="/assets/blackcat/17-together-gad-violet.png" width="410" height="502" alt="The Black Cat: due personaggi insieme sullo schermo del dispositivo" loading="lazy"><img src="/assets/blackcat/13-sky-rain.png" width="410" height="502" alt="The Black Cat sotto la pioggia" loading="lazy"></figure>
-        <div class="body"><span class="kind">progetto mio</span><h4><a href="https://github.com/zakoten/the-black-cat" rel="noopener">The Black Cat ↗</a></h4><p>Un Tamagotchi in pixel art per due, su dispositivi ESP32 gemelli.</p><div class="stack"><span>c++ / lvgl</span><span>mqtt</span></div></div>
-      </article>
-      <article class="oss-card">
-        <figure class="th"><img src="/assets/deskdex-main.jpg" width="1600" height="778" alt="DeskDex: orologio, meteo, timer di concentrazione e obiettivi del giorno" loading="lazy"></figure>
-        <div class="body"><span class="kind">progetto mio</span><h4><a href="https://github.com/zakoten/deskdex" rel="noopener">DeskDex ↗</a></h4><p>Un vecchio telefono Android trasformato in una dashboard da scrivania gamificata.</p><div class="stack"><span>vanilla js</span><span>android webview</span></div></div>
-      </article>
-      <article class="oss-card">
-        <figure class="th th-light"><img src="/assets/oss/workskinlab.jpg" width="800" height="500" alt="Workskin Lab: una work skin nell&#x27;editor, il verdetto e l&#x27;anteprima della pagina" loading="lazy"></figure>
-        <div class="body"><span class="kind">progetto mio</span><h4><a href="https://workskinlab-for-ao3.pages.dev/" rel="noopener">Workskin Lab ↗</a></h4><p>Controlla le work skin di AO3 con le regole dell'archivio, riscritte dal suo codice Ruby e verificate con test contro l'originale.</p><div class="stack"><span>javascript</span><span>test differenziali</span></div><p class="links"><a href="https://workskinlab-for-ao3.pages.dev/" rel="noopener">Apri lo strumento ↗</a><a href="https://github.com/zakoten/workskinlab-for-ao3" rel="noopener">Codice ↗</a></p></div>
-      </article>
       <article class="oss-card">
         <figure class="th th-type" aria-hidden="true"><b>4</b><span>data broker italiani aggiunti</span></figure>
         <div class="body"><span class="kind">contributo</span><h4>f-ck_data_brokers</h4><p>Quattro data broker italiani aggiunti allo strumento GDPR di gary23w, ognuno con la pagina ufficiale dell'azienda come fonte, unito dopo che il maintainer ha verificato ogni fonte.</p><p class="links"><a href="https://github.com/gary23w/f-ck_data_brokers/pull/90" rel="noopener">PR #90 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/issues/89" rel="noopener">Issue #89 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/commit/32e5c02fd4a41a883ceb5dfff1f2ef389889528f" rel="noopener">Commit ↗</a></p></div>
@@ -557,9 +569,19 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
     </div>
   </section>
 
+  <section class="panel span-12" id="writing" aria-labelledby="w-h" style="--i:11">
+    <div class="ph"><h2 id="w-h">Pubblicazioni</h2><span class="aside">peer-reviewed</span></div>
+    <ol class="pubs">
+      <li class="pub"><span class="yr">2026</span><div><a href="https://www.researchgate.net/publication/417480859" rel="noopener">Beyond One-Size-Fits-All: A Systematic Literature Review of Adaptive Gamification Strategies and Frameworks in the Age of AI</a><p>B. Botte, G. Marinensi, <b>G. De Matteis</b>, S. Bakkes, H. Aarts, R. Veltkamp. Games and Learning Alliance (GALA).</p></div></li>
+      <li class="pub"><span class="yr">2024</span><div><a href="https://doi.org/10.17471/2499-4324/1355" rel="noopener">From Theory to Practice: A Systematic Literature Review of Gamified Flipped Learning in Higher Education</a><p>G. Marinensi, M. Di Lallo, <b>G. De Matteis</b>, R. Pizolli, M. Romero Carbonell. Italian Journal of Educational Technology, 32(3).</p></div></li>
+      <li class="pub"><span class="yr">2024</span><div><a href="https://rosa.uniroma1.it/rosa03/mediascapes/article/view/18564" rel="noopener" lang="it">L'innovazione dei Servizi Pubblici attraverso l'Intelligenza Artificiale</a><p>A. Opromolla, L. Parisi, <b>G. De Matteis</b>, R. Pizolli, L. Trodini. Mediascapes Journal, 23(1).</p></div></li>
+      <li class="pub"><span class="yr">2024</span><div><span class="t">Adaptive Gamification: A systematic literature review</span><p>Tesi magistrale, Interaction Design, Link Campus University.</p></div></li>
+    </ol>
+  </section>
+
   <section class="panel span-7 about" id="about" aria-labelledby="a-h" style="--i:12">
     <div class="ph"><h2 id="a-h">Chi sono</h2></div>
-    <p><strong>Product designer con 4 anni</strong> di progettazione di piattaforme e prodotti attorno a motivazione ed engagement, dalla ricerca e dall'architettura dell'informazione ai flussi, alla UI e ai design system.</p>
+    <p><strong>Designer e sviluppatore con 4 anni</strong> di progettazione di piattaforme e prodotti attorno a motivazione ed engagement, dalla ricerca e dall'architettura dell'informazione ai flussi, alla UI e ai design system.</p>
     <p>Costruisco con Claude Code. DeskDex e il prototipo di Operators Academy sono in questa pagina, e in ELIS ho programmato una dashboard regionale per testare idee su OneSquare prima dello sviluppo.</p>
     <dl>
       <div><dt>oggi</dt><dd>UI/UX &amp; Gamification Designer, ELIS Innovation Hub</dd></div>
@@ -580,15 +602,7 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
     </div>
   </section>
 
-  <section class="panel span-12" id="writing" aria-labelledby="w-h" style="--i:11">
-    <div class="ph"><h2 id="w-h">Pubblicazioni</h2><span class="aside">peer-reviewed</span></div>
-    <ol class="pubs">
-      <li class="pub"><span class="yr">2026</span><div><a href="https://www.researchgate.net/publication/417480859" rel="noopener">Beyond One-Size-Fits-All: A Systematic Literature Review of Adaptive Gamification Strategies and Frameworks in the Age of AI</a><p>B. Botte, G. Marinensi, <b>G. De Matteis</b>, S. Bakkes, H. Aarts, R. Veltkamp. Games and Learning Alliance (GALA).</p></div></li>
-      <li class="pub"><span class="yr">2024</span><div><a href="https://doi.org/10.17471/2499-4324/1355" rel="noopener">From Theory to Practice: A Systematic Literature Review of Gamified Flipped Learning in Higher Education</a><p>G. Marinensi, M. Di Lallo, <b>G. De Matteis</b>, R. Pizolli, M. Romero Carbonell. Italian Journal of Educational Technology, 32(3).</p></div></li>
-      <li class="pub"><span class="yr">2024</span><div><a href="https://rosa.uniroma1.it/rosa03/mediascapes/article/view/18564" rel="noopener" lang="it">L'innovazione dei Servizi Pubblici attraverso l'Intelligenza Artificiale</a><p>A. Opromolla, L. Parisi, <b>G. De Matteis</b>, R. Pizolli, L. Trodini. Mediascapes Journal, 23(1).</p></div></li>
-      <li class="pub"><span class="yr">2024</span><div><span class="t">Adaptive Gamification: A systematic literature review</span><p>Tesi magistrale, Interaction Design, Link Campus University.</p></div></li>
-    </ol>
-  </section>
+
 
 
 
@@ -617,6 +631,14 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 (function(){
   var root=document.documentElement, btn=document.querySelector('[data-toggle-theme]');
   if(!root.dataset.theme) root.dataset.theme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  var fl=document.querySelectorAll('.flt');
+  fl.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.dataset.f, n=0;
+    fl.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    document.querySelectorAll('#work [data-tags]').forEach(function(el){var on=f==='all'||el.dataset.tags.split(' ').indexOf(f)>-1;el.hidden=!on;if(on)n++});
+    var c=document.querySelector('#work .cases');c.style.gridTemplateColumns=c.querySelectorAll('.case:not([hidden])').length===1?'1fr':'';c.hidden=!c.querySelector('.case:not([hidden])');
+    var e=document.querySelector('#work .empty');if(e)e.hidden=n>0;
+  })});
   var hd=document.querySelector('header.site');
   if('IntersectionObserver' in window){var sen=document.createElement('div');sen.style.cssText='position:absolute;top:0;height:1px;width:1px';document.body.prepend(sen);new IntersectionObserver(function(e){hd.classList.toggle('scrolled',!e[0].isIntersecting)}).observe(sen)}
   document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})});
