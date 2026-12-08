@@ -356,6 +356,35 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 @media (max-width:860px){.oss-groups{grid-template-columns:1fr}}
 .oss-item > *{justify-self:start}
 @media (max-width:1100px) and (min-width:861px){.oss-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* open source: five equal cards with a picture each */
+.oss-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.oss-card{display:flex;flex-direction:column;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s,transform .2s}
+.oss-card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.oss-card .th{aspect-ratio:16/10;margin:0;overflow:hidden;background:#101010;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.oss-card .th img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.oss-card .th-px img{object-position:center 45%;image-rendering:pixelated}
+.oss-card .th-light{background:#fff}
+.oss-card .th-btn{background:#1f1f1f}
+.oss-card .th-btn img{width:78%;height:auto;object-fit:contain;border-radius:8px}
+.oss-card .th-type{background:var(--panel);text-align:center;padding:12px;align-content:center;gap:4px}
+.oss-card .th-type b{font:600 56px/1 var(--display);color:var(--accent-text)}
+.oss-card .th-type span{font:400 12px/1.3 var(--mono);color:var(--muted)}
+.oss-card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.oss-card .kind{font:400 11px/1 var(--mono);color:var(--accent-text);text-transform:uppercase;letter-spacing:.08em}
+.oss-card h4{font:600 18px/1.2 var(--display)}
+.oss-card h4 a{text-decoration:none}
+.oss-card h4 a:hover{color:var(--accent-text)}
+.oss-card p{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
+.oss-card .stack{margin-top:auto}
+.oss-card .links{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:auto}
+.oss-card .links a{display:inline-flex;align-items:center;min-height:32px;font-size:14px;font-weight:500;color:var(--ink);text-underline-offset:3px}
+.oss-card .links a:hover{color:var(--accent-text)}
+@media (max-width:1200px){.oss-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.oss-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.oss-grid{grid-template-columns:1fr}}
+.oss-card .links{justify-content:flex-start;justify-self:stretch;width:100%}
+.oss-card .th-px img{object-fit:cover;object-position:center 62%}
 </style>
 </head>
 <body>
@@ -492,43 +521,27 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 
   <section class="oss span-12" id="open-source" aria-labelledby="oss-h">
     <div class="ph"><h2 id="oss-h">Open source</h2></div>
-    <div class="oss-groups">
-      <div class="oss-group">
-        <h3 class="g-h">My open source software</h3>
-        <article class="oss-item">
-          <h4><a href="https://github.com/zakoten/the-black-cat" rel="noopener">The Black Cat ↗</a></h4>
-          <p>A pixel-art Tamagotchi for two on twin ESP32 devices.</p>
-          <div class="stack"><span>c++ / lvgl</span><span>mqtt</span></div>
-        </article>
-        <article class="oss-item">
-          <h4><a href="https://github.com/zakoten/deskdex" rel="noopener">DeskDex ↗</a></h4>
-          <p>An old Android phone turned into a gamified desk dashboard.</p>
-          <div class="stack"><span>vanilla js</span><span>android webview</span></div>
-        </article>
-        <article class="oss-item">
-          <h4><a href="https://github.com/zakoten/workskinlab-for-ao3" rel="noopener">Workskin Lab ↗</a></h4>
-          <p>A browser tool that checks AO3 work skins before you save them, with the archive's own rules and error messages. The rules are ported from AO3's open source Ruby code and tested against it. Runs entirely in the browser, no tracking.</p>
-          <div class="stack"><span>javascript</span><span>vite</span><span>differential testing</span></div>
-        </article>
-      </div>
-      <div class="oss-group">
-        <h3 class="g-h">Contributions</h3>
-        <article class="oss-item">
-          <h4>f-ck_data_brokers</h4>
-          <p class="by">A Python tool by gary23w to exercise GDPR rights with data brokers</p>
-          <p>Added four Italian data brokers to more_brokers.json, each backed by the company's own page saying it sells, rents or shares personal data. Research first in an issue (twelve companies examined, four proposed), then a pull request merged after the maintainer checked every source.</p>
-          <div class="stack"><span>primary-source research</span><span>GDPR</span><span>python / json</span></div>
-          <p class="links"><a href="https://github.com/gary23w/f-ck_data_brokers/pull/90" rel="noopener">PR #90 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/issues/89" rel="noopener">Issue #89 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/commit/32e5c02fd4a41a883ceb5dfff1f2ef389889528f" rel="noopener">Merged commit ↗</a></p>
-        </article>
-      </div>
-      <div class="oss-group">
-        <h3 class="g-h">AI skills and plugins</h3>
-        <article class="oss-item">
-          <h4><a href="https://github.com/zakoten/za-code-ten" rel="noopener">za-code-ten ↗</a></h4>
-          <p>A Claude Code plugin marketplace. Its main plugin, opusplan-desktop, brings the terminal's opusplan setting to the desktop app: Opus plans, Sonnet builds. A second one, rtk-check, warns when a token-saving tool is missing.</p>
-          <div class="stack"><span>claude code plugins</span><span>typescript hooks</span><span>node.js</span></div>
-        </article>
-      </div>
+    <div class="oss-grid">
+      <article class="oss-card">
+        <figure class="th th-px"><img src="/assets/oss/blackcat-card.png" width="410" height="256" alt="The Black Cat: two characters together on the device screen" loading="lazy"></figure>
+        <div class="body"><span class="kind">my software</span><h4><a href="https://github.com/zakoten/the-black-cat" rel="noopener">The Black Cat ↗</a></h4><p>A pixel-art Tamagotchi for two on twin ESP32 devices.</p><div class="stack"><span>c++ / lvgl</span><span>mqtt</span></div></div>
+      </article>
+      <article class="oss-card">
+        <figure class="th"><img src="/assets/deskdex-main.jpg" width="1600" height="778" alt="DeskDex: clock, weather, focus timer and today's goals" loading="lazy"></figure>
+        <div class="body"><span class="kind">my software</span><h4><a href="https://github.com/zakoten/deskdex" rel="noopener">DeskDex ↗</a></h4><p>An old Android phone turned into a gamified desk dashboard.</p><div class="stack"><span>vanilla js</span><span>android webview</span></div></div>
+      </article>
+      <article class="oss-card">
+        <figure class="th th-light"><img src="/assets/oss/workskinlab.jpg" width="800" height="500" alt="Workskin Lab: a work skin in the editor, the verdict and the preview of the work page" loading="lazy"></figure>
+        <div class="body"><span class="kind">my software</span><h4><a href="https://github.com/zakoten/workskinlab-for-ao3" rel="noopener">Workskin Lab ↗</a></h4><p>Checks AO3 work skins with the archive's own rules, ported from its Ruby code and tested against it.</p><div class="stack"><span>javascript</span><span>differential testing</span></div></div>
+      </article>
+      <article class="oss-card">
+        <figure class="th th-type" aria-hidden="true"><b>4</b><span>Italian data brokers added</span></figure>
+        <div class="body"><span class="kind">contribution</span><h4>f-ck_data_brokers</h4><p>Four Italian data brokers added to gary23w's GDPR tool, each backed by the company's own page, merged after the maintainer checked every source.</p><p class="links"><a href="https://github.com/gary23w/f-ck_data_brokers/pull/90" rel="noopener">PR #90 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/issues/89" rel="noopener">Issue #89 ↗</a><a href="https://github.com/gary23w/f-ck_data_brokers/commit/32e5c02fd4a41a883ceb5dfff1f2ef389889528f" rel="noopener">Commit ↗</a></p></div>
+      </article>
+      <article class="oss-card">
+        <figure class="th th-btn"><img src="/assets/oss/za-code-ten-button.png" width="420" height="40" alt="The Plan or review with Opus button above the Claude Code prompt box" loading="lazy"></figure>
+        <div class="body"><span class="kind">AI plugin</span><h4><a href="https://github.com/zakoten/za-code-ten" rel="noopener">za-code-ten ↗</a></h4><p>Claude Code plugins: opusplan-desktop brings "Opus plans, Sonnet builds" to the desktop app.</p><div class="stack"><span>claude code</span><span>typescript</span></div></div>
+      </article>
     </div>
   </section>
 
