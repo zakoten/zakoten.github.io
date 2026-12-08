@@ -126,6 +126,7 @@ IT = {
 "Internal tools at ELIS: OneSupport, the ticketing and support system (front end and back end, Java and Docker, now in final testing), and two more under NDA": "Strumenti interni in ELIS: OneSupport, il sistema di ticketing e supporto (front end e back end, Java e Docker, ora in fase finale di test), e altri due sotto NDA",
 "BSc Computer Engineering & AI, end of second year (admitted straight into year two)": "Laurea in Ingegneria Informatica e AI, fine del secondo anno (ammesso direttamente al secondo anno)",
 "Open source": "Open source",
+"Merged commit ↗": "Commit nel main ↗",
 "contribution, merged": "contributo, unito al progetto",
 "A Python tool by gary23w to exercise GDPR rights with data brokers": "Uno strumento in Python di gary23w per esercitare i diritti GDPR verso i data broker",
 "I added four Italian data brokers to more_brokers.json: Aimon, Unleadmited, Media GVP and Clean Energy Consulting. Each entry cites the company's own page where it says it sells, rents or shares personal data.": "Ho aggiunto quattro data broker italiani a more_brokers.json: Aimon, Unleadmited, Media GVP e Clean Energy Consulting. Ogni voce cita la pagina ufficiale dell'azienda in cui dichiara di vendere, noleggiare o cedere dati personali.",
