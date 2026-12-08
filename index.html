@@ -405,6 +405,13 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 .empty{color:var(--muted);margin-top:16px}
 @media (min-width:861px){#work .log{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:861px){#work .log li:not(.feat) figure{aspect-ratio:16/7}#work .log li.jams .thumbs figure{aspect-ratio:16/9}}
+
+/* every card grid: same size for all cards, rows included */
+.oss-grid{grid-auto-rows:1fr}
+.work .pgrid{margin-top:clamp(24px,3vw,40px)}
+.oss-card .body p:not(.links):not(.by){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.oss-card .stack{margin-top:auto}
+.oss-card .stack + .links{margin-top:0}
 </style>
 </head>
 <body>
@@ -502,44 +509,32 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
         <p class="part"><b>My role</b> Research and design at Link Campus University's Applied Games Lab, within the Erasmus+ project Future Work 4's. I co-wrote the review on gamified flipped learning and used it to design the learning experience and the gamification on Moodle, in five languages: English, Italian, Greek, Czech and Bulgarian. I also anonymised and analysed the course data: about 1,000 completions across the four courses.</p>
       </article>
     </div>
-    <ul class="log" id="builds">
-      <li class="feat" data-tags="code design">
-        <div class="shots">
-          <img src="/assets/blackcat/01-home.png" width="410" height="502" alt="Home screen: the character, the time and a sky that follows the real sun" loading="lazy">
-          <img src="/assets/blackcat/19-together-noah-lyre.png" width="410" height="502" alt="Two characters together when the devices are close" loading="lazy">
-          <img src="/assets/blackcat/13-sky-rain.png" width="410" height="502" alt="Rain on the real weather: the character holds an umbrella" loading="lazy">
-          <img src="/assets/blackcat/21-dec17-sealed.png" width="410" height="502" alt="A sealed letter that opens only on the anniversary" loading="lazy">
-        </div>
-        <div class="top">
-          <div><span class="st">shipped, in daily use</span><h3>The Black Cat</h3></div>
-          <div class="acts"><a class="btn primary" href="/the-black-cat/">Read the case study</a><a class="btn" href="https://github.com/zakoten/the-black-cat" rel="noopener">Code ↗</a></div>
-        </div>
-        <p>A pixel-art Tamagotchi for two: twin devices, one each, with a character that lives on what its owner does during the day. Close by, both characters show up together. Apart, they can send each other small gestures.</p>
-        <p>The design question: how do you make both people feel present without turning it into an obligation? Your character depends only on you, and the other person can only ever add.</p>
-        <p class="note">Code written with Claude Code, one step at a time, with me deciding and reviewing.</p>
-        <div class="stack"><span>esp32-s3</span><span>c++ / lvgl</span><span>mqtt over tls</span><span>esp-now</span><span>ota updates</span></div>
-      </li>
-      <li data-tags="code">
-        <figure><img src="/assets/deskdex-main.jpg" width="1600" height="778" alt="DeskDex: clock, weather, focus timer and today's goals" loading="lazy"></figure>
-        <div><span class="st">working, open source</span><h3>DeskDex</h3><p>An old Galaxy S8 turned into a desk dashboard. Every goal you finish feeds a pixel-art companion.</p></div>
-        <a class="btn" href="https://github.com/zakoten/deskdex" rel="noopener">Code ↗</a>
-      </li>
-      <li data-tags="code">
-        <figure><img src="/assets/oss/workskinlab.jpg" width="800" height="500" alt="Workskin Lab: a work skin in the editor, the verdict and the preview of the work page" loading="lazy"></figure>
-        <div><span class="st">live tool, open source</span><h3>Workskin Lab</h3><p>Checks AO3 work skins with the archive's own rules, ported from its Ruby code and tested against it.</p></div>
-        <div class="acts"><a class="btn" href="https://workskinlab-for-ao3.pages.dev/" rel="noopener">Open ↗</a><a class="btn" href="https://github.com/zakoten/workskinlab-for-ao3" rel="noopener">Code ↗</a></div>
-      </li>
-      <li data-tags="design code">
-        <figure><img src="/assets/proto-operators.jpg" width="1440" height="825" alt="Operators Academy landing page" loading="lazy"></figure>
-        <div><span class="st">live prototype</span><h3>Operators Academy landing</h3><p>Designed and prototyped in under 6 hours, with clickable sign-up and booking flows.</p></div>
-        <a class="btn" href="/rapid-prototype/">Open ↗</a>
-      </li>
-      <li class="jams" data-tags="design code">
-        <div class="thumbs"><figure><img src="/assets/game-condominio.jpg" width="740" height="416" alt="Il Condominio title screen" loading="lazy"></figure><figure><img src="/assets/game-holdmyhand.jpg" width="740" height="416" alt="Hold My Hand If I Get Scared gameplay" loading="lazy"></figure></div>
-        <div><span class="st">two game jams</span><h3>Il Condominio and Hold My Hand If I Get Scared</h3><p>A satirical 2D RPG built in a week (design, pixel art, code), and a MelonJam 6 entry as co-designer and pixel artist.</p></div>
-        <div class="acts"><a class="btn" href="https://crowleyy98.itch.io/il-condominio" rel="noopener">Il Condominio ↗</a><a class="btn" href="https://mvrek.itch.io/hold-my-hand-if-i-get-scared" rel="noopener">Hold My Hand ↗</a></div>
-      </li>
-    </ul>
+    <div class="oss-grid pgrid" id="builds">
+      <article class="oss-card" data-tags="code design">
+        <figure class="th th-px"><img src="/assets/blackcat/17-together-gad-violet.png" width="410" height="502" alt="The Black Cat: two characters together on the device screen" loading="lazy"><img src="/assets/blackcat/13-sky-rain.png" width="410" height="502" alt="The Black Cat in the rain" loading="lazy"></figure>
+        <div class="body"><span class="kind">shipped, in daily use</span><h4><a href="/the-black-cat/" rel="noopener">The Black Cat ↗</a></h4><p>A pixel-art Tamagotchi for two on twin ESP32 devices.</p><div class="stack"><span>c++ / lvgl</span><span>mqtt</span></div><p class="links"><a href="/the-black-cat/">Read the case study</a><a href="https://github.com/zakoten/the-black-cat" rel="noopener">Code ↗</a></p></div>
+      </article>
+      <article class="oss-card" data-tags="code">
+        <figure class="th"><img src="/assets/deskdex-main.jpg" width="1600" height="778" alt="DeskDex: clock, weather, focus timer and today's goals" loading="lazy"></figure>
+        <div class="body"><span class="kind">working, open source</span><h4><a href="https://github.com/zakoten/deskdex" rel="noopener">DeskDex ↗</a></h4><p>An old Galaxy S8 turned into a desk dashboard. Every goal you finish feeds a pixel-art companion.</p><div class="stack"><span>vanilla js</span><span>android webview</span></div><p class="links"><a href="https://github.com/zakoten/deskdex" rel="noopener">Code ↗</a></p></div>
+      </article>
+      <article class="oss-card" data-tags="code">
+        <figure class="th th-light"><img src="/assets/oss/workskinlab.jpg" width="800" height="500" alt="Workskin Lab: a work skin in the editor, the verdict and the preview of the work page" loading="lazy"></figure>
+        <div class="body"><span class="kind">live tool, open source</span><h4><a href="https://workskinlab-for-ao3.pages.dev/" rel="noopener">Workskin Lab ↗</a></h4><p>Checks AO3 work skins with the archive's own rules, ported from its Ruby code and tested against it.</p><div class="stack"><span>javascript</span><span>differential testing</span></div><p class="links"><a href="https://workskinlab-for-ao3.pages.dev/" rel="noopener">Open ↗</a><a href="https://github.com/zakoten/workskinlab-for-ao3" rel="noopener">Code ↗</a></p></div>
+      </article>
+      <article class="oss-card" data-tags="design code">
+        <figure class="th th-light"><img src="/assets/proto-operators.jpg" width="1440" height="825" alt="Operators Academy landing page" loading="lazy"></figure>
+        <div class="body"><span class="kind">live prototype</span><h4><a href="/rapid-prototype/" rel="noopener">Operators Academy landing ↗</a></h4><p>Designed and prototyped in under 6 hours, with clickable sign-up and booking flows.</p><div class="stack"><span>ux / ui</span><span>prototype</span></div><p class="links"><a href="/rapid-prototype/">Open ↗</a></p></div>
+      </article>
+      <article class="oss-card" data-tags="design code">
+        <figure class="th"><img src="/assets/game-condominio.jpg" width="740" height="416" alt="Il Condominio title screen" loading="lazy"></figure>
+        <div class="body"><span class="kind">game jam, one week</span><h4><a href="https://crowleyy98.itch.io/il-condominio" rel="noopener">Il Condominio ↗</a></h4><p>A satirical 2D RPG built in a week: game design, pixel art and development.</p><div class="stack"><span>game design</span><span>pixel art</span></div><p class="links"><a href="https://crowleyy98.itch.io/il-condominio" rel="noopener">Play ↗</a></p></div>
+      </article>
+      <article class="oss-card" data-tags="design">
+        <figure class="th"><img src="/assets/game-holdmyhand.jpg" width="740" height="416" alt="Hold My Hand If I Get Scared gameplay" loading="lazy"></figure>
+        <div class="body"><span class="kind">MelonJam 6</span><h4><a href="https://mvrek.itch.io/hold-my-hand-if-i-get-scared" rel="noopener">Hold My Hand If I Get Scared ↗</a></h4><p>Co-designer and pixel artist on a game-jam project.</p><div class="stack"><span>co-design</span><span>pixel art</span></div><p class="links"><a href="https://mvrek.itch.io/hold-my-hand-if-i-get-scared" rel="noopener">Play ↗</a></p></div>
+      </article>
+    </div>
     <p class="empty" hidden>No projects with this tag.</p>
   </section>
 
