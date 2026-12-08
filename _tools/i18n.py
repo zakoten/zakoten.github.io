@@ -154,6 +154,7 @@ IT = {
 "The Plan or review with Opus button above the Claude Code prompt box": "Il bottone Plan or review with Opus sopra la casella dei messaggi di Claude Code",
 "Claude Code plugins: opusplan-desktop brings \"Opus plans, Sonnet builds\" to the desktop app.": "Plugin per Claude Code: opusplan-desktop porta \"Opus pianifica, Sonnet costruisce\" nell'app desktop.",
 "The Black Cat in the rain": "The Black Cat sotto la pioggia",
+"Open the tool ↗": "Apri lo strumento ↗",
 # ---- case study
 "The Black Cat, a Tamagotchi for two · Giancarlo De Matteis": "The Black Cat, un Tamagotchi per due · Giancarlo De Matteis",
 "A pixel-art Tamagotchi for two on twin ESP32 devices: design principles, key decisions and what I measured.": "Un Tamagotchi in pixel art per due, su dispositivi ESP32 gemelli: principi di design, decisioni chiave e cosa ho misurato.",
