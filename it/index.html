@@ -330,6 +330,16 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
 .cases .flow small{color:var(--accent-text)}
 .cases .part{font-size:15px;color:var(--muted);max-width:60ch;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
 .cases .part b{display:block;font:500 12px/1 var(--mono);color:var(--ink);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+
+/* open source */
+.oss{border-top:1px solid var(--line);padding-top:clamp(28px,3vw,40px)}
+.contrib{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.4vw,28px)}
+.contrib h3{font:600 clamp(24px,2.2vw,32px)/1.1 var(--display);margin:6px 0 4px;letter-spacing:-.01em}
+.contrib .org{font:400 13px/1.3 var(--mono);color:var(--muted);margin-bottom:14px}
+.contrib p{color:var(--muted);max-width:70ch;margin-bottom:10px}
+.contrib .st{font:400 12px/1 var(--mono);color:var(--accent-text)}
+.contrib .acts{display:flex;flex-direction:column;gap:8px}
+@media (max-width:760px){.contrib{grid-template-columns:1fr}.contrib .acts{flex-direction:row;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -462,6 +472,24 @@ html[lang="it"] .hero h1{font-size:clamp(42px,5.4vw,84px)}
         <div class="acts"><a class="btn" href="https://crowleyy98.itch.io/il-condominio" rel="noopener">Il Condominio ↗</a><a class="btn" href="https://mvrek.itch.io/hold-my-hand-if-i-get-scared" rel="noopener">Hold My Hand ↗</a></div>
       </li>
     </ul>
+  </section>
+
+  <section class="oss span-12" id="open-source" aria-labelledby="oss-h">
+    <div class="ph"><h2 id="oss-h">Open source</h2></div>
+    <article class="contrib">
+      <div class="c-main">
+        <span class="st">contributo, unito al progetto</span>
+        <h3>f-ck_data_brokers</h3>
+        <p class="org">Uno strumento in Python di gary23w per esercitare i diritti GDPR verso i data broker</p>
+        <p>Ho aggiunto quattro data broker italiani a more_brokers.json: Aimon, Unleadmited, Media GVP e Clean Energy Consulting. Ogni voce cita la pagina ufficiale dell'azienda in cui dichiara di vendere, noleggiare o cedere dati personali.</p>
+        <p>Prima ho aperto la issue #89 con la ricerca: dodici aziende esaminate, quattro proposte, le altre lasciate al maintainer con i motivi. Poi la pull request #90, unita nel main dopo che il maintainer ha verificato ogni fonte.</p>
+        <div class="stack"><span>ricerca su fonti primarie</span><span>GDPR e provvedimenti del Garante</span><span>lavoro con le regole di un progetto altrui</span><span>python / json</span></div>
+      </div>
+      <div class="acts">
+        <a class="btn" href="https://github.com/gary23w/f-ck_data_brokers/pull/90" rel="noopener">Pull request #90 ↗</a>
+        <a class="btn" href="https://github.com/gary23w/f-ck_data_brokers/issues/89" rel="noopener">Issue #89 ↗</a>
+      </div>
+    </article>
   </section>
 
   <section class="panel span-7 about" id="about" aria-labelledby="a-h" style="--i:12">
