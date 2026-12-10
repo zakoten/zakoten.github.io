@@ -240,6 +240,8 @@ IT = {
 "DeskDex 1.0: the companion at the centre, its stats, the weather and a dock with goals and focus timer": "DeskDex 1.0: il compagno al centro, le sue statistiche, il meteo e una barra con obiettivi e timer di concentrazione",
 "version 1.0, open source": "versione 1.0, open source",
 "An old Galaxy S8 turned into a desk dashboard. Every goal you finish feeds a pixel-art companion. Version 1.0 adds care, expeditions and two minigames.": "Un vecchio Galaxy S8 trasformato in una dashboard da scrivania. Ogni obiettivo completato nutre un compagno in pixel art. La versione 1.0 aggiunge le cure, le spedizioni e due minigiochi.",
+"certifications": "certificazioni",
+"Claude Code 101, Claude 101 and AI Fluency: Framework & Foundations, Anthropic Academy (Dec 2026)": "Claude Code 101, Claude 101 e AI Fluency: Framework & Foundations, Anthropic Academy (dic 2026)",
 # ---- case study
 "The Black Cat, a Tamagotchi for two · Giancarlo De Matteis": "The Black Cat, un Tamagotchi per due · Giancarlo De Matteis",
 "A pixel-art Tamagotchi for two on twin ESP32 devices: design principles, key decisions and what I measured.": "Un Tamagotchi in pixel art per due, su dispositivi ESP32 gemelli: principi di design, decisioni chiave e cosa ho misurato.",
